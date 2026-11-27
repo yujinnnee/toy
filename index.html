@@ -3,8 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./gacha-yokocho/index.html">
+  <meta name="theme-color" content="#f6f1fb">
   <title>TOY</title>
+  <style>
+    @font-face {
+      font-family: "Cafe24 Dongdong";
+      src: url("./gacha-yokocho/assets/fonts/Cafe24Dongdong.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    :root {
+      font-family: "Cafe24 Dongdong", "Malgun Gothic", system-ui, sans-serif;
+      color: #453650;
+      background: #f6f1fb;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    main {
+      width: min(100%, 600px);
+      margin-inline: auto;
+      padding: clamp(34px, 10dvh, 88px) clamp(16px, 5vw, 32px);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(32px, 7vw, 46px);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    ul {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .page-link {
+      display: grid;
+      grid-template-columns: clamp(74px, 23vw, 116px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(12px, 4vw, 22px);
+      padding: 10px;
+      border: 1px solid #b9a8c7;
+      border-radius: 19px;
+      color: inherit;
+      background: #fffaff;
+      text-decoration: none;
+    }
+
+    .page-link:focus-visible { outline: 3px solid #8465ac; outline-offset: 4px; }
+    .page-link:hover { background: #fef6ff; border-color: #917ba1; }
+
+    .preview {
+      min-height: 80px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      border-radius: 12px;
+      background: #f6e7f4;
+    }
+
+    .preview img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .preview img:first-child { transform: scale(1.16) rotate(-8deg); }
+    .preview img:last-child { transform: scale(1.13) rotate(8deg); }
+
+    .page-title { display: block; font-size: clamp(23px, 5vw, 30px); line-height: 1.15; }
+    .page-summary { display: block; margin-top: 5px; color: #6c5a79; font-size: 16px; line-height: 1.38; }
+  </style>
 </head>
-<body><a href="./gacha-yokocho/index.html">가챠 골목</a></body>
+<body>
+  <main>
+    <h1 id="directory-heading">화면 목록</h1>
+    <nav aria-labelledby="directory-heading">
+      <ul>
+        <li>
+          <a class="page-link" href="./gacha-yokocho/index.html">
+            <span class="preview" aria-hidden="true">
+              <img src="./gacha-yokocho/assets/miniatures/food-3.webp" alt="" width="384" height="384">
+              <img src="./gacha-yokocho/assets/miniatures/cats-0.webp" alt="" width="384" height="384">
+            </span>
+            <span>
+              <span class="page-title">가챠 골목</span>
+              <span class="page-summary">캡슐을 뽑고 36종의 미니어처를 모아요.</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+</body>
 </html>
