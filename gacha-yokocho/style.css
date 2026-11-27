@@ -142,27 +142,27 @@ img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
   0%{transform:none}
   16%{transform:translate(-2%,-11%) rotate(-5deg)}
   42%{transform:translate(-28%,-56%) rotate(-28deg) rotateX(16deg) scale(.91)}
-  76%{transform:translate(-48%,109%) rotate(-143deg) rotateX(18deg) scale(.55)}
-  89%{transform:translate(-48%,99%) rotate(-153deg) rotateX(18deg) scale(.55)}
-  to{transform:translate(-48%,105%) rotate(-151deg) rotateX(18deg) scale(.55)}
+  76%{transform:translate(-48%,146%) rotate(-143deg) rotateX(18deg) scale(.50)}
+  89%{transform:translate(-48%,135%) rotate(-153deg) rotateX(18deg) scale(.50)}
+  to{transform:translate(-48%,141%) rotate(-151deg) rotateX(18deg) scale(.50)}
 }
 @keyframes capsule-cup-open{
   0%,17%{transform:none}
   45%{transform:translate(20%,18%) rotate(12deg) scale(.8)}
-  78%{transform:translate(47%,18%) rotate(23deg) scale(.56)}
-  to{transform:translate(45%,14%) rotate(17deg) scale(.56)}
+  78%{transform:translate(48%,49%) rotate(23deg) scale(.51)}
+  to{transform:translate(46%,45%) rotate(17deg) scale(.51)}
 }
 @keyframes capsule-rim-open{
   0%,22%{inset:-5% -1% auto;height:14%}
   to{inset:-13% 0 auto;height:32%;border-radius:50%;background:radial-gradient(ellipse at 47% 70%,color-mix(in srgb,var(--paint),#48233b 49%),color-mix(in srgb,var(--paint),#48233b 27%) 64%,var(--paint) 70%,#fffe 99%)}
 }
 @keyframes capsule-toy-lift{
-  0%,17%{opacity:0;transform:translateY(24%) scale(.47) rotate(8deg)}
-  35%{opacity:1;transform:translateY(6%) scale(.63) rotate(-7deg)}
-  73%{opacity:1;transform:translateY(-14%) scale(1.04) rotate(3deg)}
-  to{opacity:1;transform:translateY(-12%) scale(1.12)}
+  0%,17%{z-index:1;opacity:0;transform:translateY(24%) scale(.47) rotate(8deg)}
+  35%{z-index:2;opacity:1;transform:translateY(6%) scale(.63) rotate(-7deg)}
+  73%{z-index:4;opacity:1;transform:translateY(-14%) scale(1.04) rotate(3deg)}
+  to{z-index:4;opacity:1;transform:translateY(-12%) scale(1.12)}
 }
-@keyframes capsule-ground-open{to{transform:translateY(65%) scaleX(1.42);opacity:.67}}
+@keyframes capsule-ground-open{to{transform:translateY(150%) scaleX(1.42);opacity:.67}}
 .instructions{min-height:65px;margin:14px 0 5px;display:grid;align-content:center;justify-items:center;gap:4px;font-size:15px}
 .coin-hint{color:#6a596e;font-weight:700}
 .action{background:var(--pale);border:1.5px solid var(--outline);border-radius:20px;padding:5px 12px;font-weight:800}
