@@ -72,6 +72,8 @@
     .preview img { display: block; width: 100%; height: auto; object-fit: contain; }
     .preview img:first-child { transform: scale(1.16) rotate(-8deg); }
     .preview img:last-child { transform: scale(1.13) rotate(8deg); }
+    .preview--takoyaki { grid-template-columns: 1fr; background: #fae6d9; }
+    .preview--takoyaki img:only-child { transform: scale(.94) rotate(-7deg); }
 
     .page-title { display: block; font-size: clamp(23px, 5vw, 30px); line-height: 1.15; }
     .page-summary { display: block; margin-top: 5px; color: #6c5a79; font-size: 16px; line-height: 1.38; }
@@ -89,8 +91,19 @@
               <img src="./gacha-yokocho/assets/miniatures/cats-0.webp" alt="" width="384" height="384">
             </span>
             <span>
-              <span class="page-title">가챠 골목</span>
+              <span class="page-title">토이 가챠</span>
               <span class="page-summary">캡슐을 뽑고 36종의 미니어처를 모아요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="page-link" href="./takoyaki/index.html">
+            <span class="preview preview--takoyaki" aria-hidden="true">
+              <img src="./gacha-yokocho/assets/miniatures/food-0.webp" alt="" width="384" height="384">
+            </span>
+            <span>
+              <span class="page-title">토이 타코야끼</span>
+              <span class="page-summary">직접 굽고 소스를 발라 손님에게 팔아요.</span>
             </span>
           </a>
         </li>
