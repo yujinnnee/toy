@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 84">
+<defs>
+  <filter id="molded-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.25" result="softAlpha"/>
+    <feOffset in="softAlpha" dx="-2.5" dy="-3.3" result="shiftedAlpha"/>
+    <feComposite in="SourceAlpha" in2="shiftedAlpha" operator="out" result="edge"/>
+    <feFlood flood-color="#654058" flood-opacity=".34" result="tint"/>
+    <feComposite in="tint" in2="edge" operator="in" result="shade"/>
+    <feComposite in="shade" in2="SourceGraphic" operator="over"/>
+  </filter>
+</defs>
+<g filter="url(#molded-edge)">
+<g stroke="#59444d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M18 32q20-30 53 1L51 76q-5 8-10 0Z" fill="#efb77d"/><path d="M24 30q13-21 42 1-18 17-42-1Z" fill="#fff3d8"/><ellipse cx="44" cy="28" rx="8" ry="7" fill="#f59db2"/><path d="m30 44 29 8-23 9" fill="none"/></g>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="#fffaf2" stroke-opacity=".76" stroke-width="1.7" d="M23 35q8 7 18 8m-2-18 3-2"/></g>
+</svg>

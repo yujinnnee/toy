@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 84">
+<defs>
+  <filter id="molded-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.25" result="softAlpha"/>
+    <feOffset in="softAlpha" dx="-2.5" dy="-3.3" result="shiftedAlpha"/>
+    <feComposite in="SourceAlpha" in2="shiftedAlpha" operator="out" result="edge"/>
+    <feFlood flood-color="#654058" flood-opacity=".34" result="tint"/>
+    <feComposite in="tint" in2="edge" operator="in" result="shade"/>
+    <feComposite in="shade" in2="SourceGraphic" operator="over"/>
+  </filter>
+</defs>
+<g filter="url(#molded-edge)">
+<g stroke="#59444d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="31" cy="60" rx="9" ry="7" fill="#9dc98d"/><ellipse cx="58" cy="60" rx="9" ry="7" fill="#9dc98d"/><ellipse cx="68" cy="48" rx="12" ry="9" fill="#a8d396"/><ellipse cx="36" cy="43" rx="26" ry="20" fill="#d5e19e"/><path d="m19 36 29 21m-23-29 27 20m-33 4 29-21m-23 27 29-19" fill="none"/><ellipse cx="71" cy="46" rx="2" ry="2" fill="#503b45"/></g>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="#fffaf2" stroke-opacity=".76" stroke-width="1.7" d="M16 39q4-9 13-11m38 16 5 1"/></g>
+</svg>

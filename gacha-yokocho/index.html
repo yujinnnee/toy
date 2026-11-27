@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaff">
+  <meta name="description" content="여섯 대의 가챠 기계와 36종의 캡슐 토이를 만나는 가상 가챠샵">
+  <title>가챠 골목</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./sound.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 8 3 4 3-4m-6 5h6m-6 3h6m-3-4v6"/></symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v11l-9 4-9-4Zm0 0 9 4 9-4m-9 4v11M8 5l9 4v5"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2c0 7 3 10 10 10-7 0-10 3-10 10 0-7-3-10-10-10 7 0 10-3 10-10Z" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="shop">
+    <header class="masthead">
+      <p class="eyebrow">CAPSULE TOY SHOP</p>
+      <div class="wallet"><svg class="icon" aria-hidden="true"><use href="#icon-coin"/></svg><span></span></div>
+      <h1><span>가</span><span>챠</span> <span>골</span>목</h1>
+      <p class="subtitle">뭐가 나올까?</p>
+      <span class="header-spark"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg></span>
+    </header>
+
+    <section class="machine-grid" aria-label="가챠 기계"></section>
+    <footer class="shop-footer">
+      <button class="collection-button"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg><span><strong>MY COLLECTION</strong><small>컬렉션</small></span><b>0/36</b></button>
+      <button class="refill"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>무료 충전</span></button>
+    </footer>
+
+    <dialog class="overlay" aria-label="가챠 골목">
+      <div class="sheet">
+        <button class="close" aria-label="닫기" autofocus>×</button>
+        <div class="dialog-content"></div>
+      </div>
+    </dialog>
+  </main>
+
+  <template id="machine-template">
+    <div class="machine">
+      <div class="machine-top"><i></i><strong></strong><i></i></div>
+      <div class="window">
+        <div class="window-glint"></div>
+        <div class="showcase"></div>
+      </div>
+      <div class="machine-controls">
+        <span class="price"></span>
+        <span class="dial"><i></i></span>
+        <span class="slot"><i></i></span>
+      </div>
+      <div class="machine-base"><span class="vent"></span><span class="chute"></span><span class="vent"></span></div>
+      <div class="feet"></div>
+    </div>
+  </template>
+
+  <template id="play-template">
+    <h2></h2>
+    <div class="play-wallet"><svg class="icon" aria-hidden="true"><use href="#icon-coin"/></svg><span></span></div>
+    <div class="play-machine"></div>
+    <div class="instructions" aria-live="polite"></div>
+    <section class="lineup"><h3>상품 라인업</h3><div class="lineup-grid"></div></section>
+  </template>
+
+  <template id="capsule-template">
+    <div class="capsule-reveal">
+      <div class="reward-tags"><h2>캡슐 도착!</h2></div>
+      <div class="capsule-stage">
+        <button class="capsule capsule-large" aria-label="캡슐 열기"></button>
+      </div>
+      <div class="capsule-caption">
+        <p aria-live="polite">캡슐을 눌러 열어보세요!</p>
+        <h2 class="reward-name" tabindex="-1" hidden></h2>
+        <button class="action reward-replay" hidden>한 번 더 뽑기</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="capsule-shell-template">
+    <span class="capsule-model" aria-hidden="true">
+      <span class="capsule-ground"></span>
+      <span class="capsule-lid"><i class="capsule-lid-edge"></i></span>
+      <span class="capsule-cup"><i class="capsule-cup-rim"></i><i class="capsule-latch"></i></span>
+      <span class="capsule-toy"></span>
+    </span>
+  </template>
+</body>
+</html>
