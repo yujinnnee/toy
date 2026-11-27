@@ -1,19 +1,11 @@
 @font-face{
-  font-family:"Gaegu";
-  src:url("./assets/fonts/Gaegu-UI-Bold.woff2") format("woff2");
-  font-weight:700;
+  font-family:"Cafe24 Dongdong";
+  src:url("./assets/fonts/Cafe24Dongdong.woff2") format("woff2");
+  font-weight:400;
   font-display:swap;
-}
-/* Support glyphs added to the shop copy beyond the compact web font. */
-@font-face{
-  font-family:"Gaegu Full";
-  src:url("./assets/fonts/Gaegu-Bold.ttf") format("truetype");
-  font-weight:700;
-  font-display:swap;
-  unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3;
 }
 
-:root{font-family:"Gaegu","Gaegu Full","Malgun Gothic",system-ui,sans-serif;font-weight:700;font-synthesis:none;color:#453650;background:#f3effa;--outline:#88768f;--paper:#fffaff;--toy-tone:saturate(.87)}
+:root{font-family:"Cafe24 Dongdong","Malgun Gothic",system-ui,sans-serif;font-weight:400;font-synthesis:none;color:#453650;background:#f3effa;--outline:#88768f;--paper:#fffaff;--toy-tone:saturate(.87)}
 *{box-sizing:border-box}
 body{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -26,7 +18,7 @@ img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 @media (pointer:coarse) and (orientation:portrait),(max-width:500px) and (orientation:portrait){.shop{max-width:none}}
 .masthead{position:relative;padding-top:1px}
 .eyebrow{font-size:clamp(11px,1.65dvh,15px);letter-spacing:.08em;color:#766581}
-.masthead h1{font-size:clamp(37px,6.85dvh,69px);line-height:1.05;letter-spacing:-.045em;margin:clamp(4px,1.15dvh,13px) 0 2px}
+.masthead h1{font-size:clamp(36px,6.6dvh,68px);line-height:1.1;letter-spacing:-.035em;margin:clamp(4px,1.15dvh,13px) 0 2px}
 .masthead h1 span:nth-child(1){color:#b85f82}
 .masthead h1 span:nth-child(2){color:#547da6}
 .masthead h1 span:nth-child(3){color:#8465ac}
@@ -50,7 +42,7 @@ img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .showcase img:nth-child(2){transform:translateY(-5%) scale(1.24)}
 .showcase img:nth-child(3){transform:rotate(9deg) scale(1.15)}
 .machine-controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;justify-items:center}
-.price{border:1px solid var(--outline);background:#fffdf8;border-radius:4px;font-weight:800;font-size:clamp(7px,7.7cqw,18px);padding:1px 4px;line-height:1.13}
+.price{border:1px solid var(--outline);background:#fffdf8;border-radius:4px;font-size:clamp(9px,8.7cqw,19px);padding:1px 4px;line-height:1.1}
 .dial,.slot{border:1.5px solid var(--outline);position:relative;padding:0;display:grid;place-items:center;touch-action:none}
 .dial{height:82%;aspect-ratio:1;border-radius:50%;background:#fff9f5;box-shadow:0 1px var(--outline)}
 .dial i{width:75%;height:34%;background:var(--paint);border:1px solid var(--outline);border-radius:8px;transition:transform .15s;pointer-events:none}
@@ -66,9 +58,9 @@ img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .collection-button{flex:1;background:#efe7fb;text-align:left}
 .collection-button span{display:grid;line-height:1.05;white-space:nowrap}
 .collection-button strong{font-size:clamp(10px,1.9dvh,16px)}
-.collection-button small{font-size:clamp(9px,1.4dvh,12px);color:#66547a;margin-top:2px}
-.collection-button b{margin-left:auto;background:#fff9ff;border-radius:12px;padding:2px 5px;font-size:clamp(8px,1.45dvh,12px)}
-.refill{background:#fff5d7;font-size:clamp(8px,1.45dvh,13px);font-weight:800;white-space:nowrap}
+.collection-button small{font-size:clamp(10px,1.5dvh,13px);color:#66547a;margin-top:2px}
+.collection-button b{margin-left:auto;background:#fff9ff;border-radius:12px;padding:2px 5px;font-size:clamp(10px,1.6dvh,13px)}
+.refill{background:#fff5d7;font-size:clamp(11px,1.65dvh,14px);white-space:nowrap}
 .pending-tag{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);background:#fff5d7;border:1px solid var(--outline);border-radius:14px;padding:2px 7px;font-size:10px;white-space:nowrap}
 .toast{position:absolute;bottom:68px;right:16px;background:#382941;color:white;padding:8px 12px;border-radius:20px;font-weight:800;pointer-events:none;animation:toast 2s both}
 @keyframes toast{0%,100%{opacity:0;transform:translateY(7px)}15%,80%{opacity:1;transform:none}}
