@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8d5bf">
+<title>駅弁自販機 · 에키벤 자판기</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../journey/base.css">
+<link rel="stylesheet" href="style.css">
+<script src="../journey/audio.js" defer></script>
+<script src="menu.js" defer></script>
+<script src="plate.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="frame">
+  <header class="top">
+    <a class="icon-button" href="../index.html" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <div class="tools">
+      <button class="icon-button sound" type="button" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 9q4 3 0 6m2-9q7 6 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+      <button id="catalog" class="icon-button" type="button" aria-label="에키벤 도감"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H6a2 2 0 0 1 0-4h12M5 4a2 2 0 0 0-2 2v12M8 8h7m-7 4h5"/></svg></button>
+    </div>
+  </header>
+  <section class="station" id="station">
+    <div class="masthead">
+      <div class="title-lettering"><p lang="ja">旅のおともに、駅弁を。</p><h1 lang="ja">駅弁自販機</h1><span>에키벤 자판기</span></div>
+      <span class="conductor"><svg viewBox="0 0 76 68" aria-hidden="true"><path d="M17 30Q9 18 15 11q4-5 15 9m28 10Q68 17 60 11q-4-4-15 9" fill="#fff5d5" stroke="#775052" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 37q4-17 25-17t26 17q5 21-25 23Q8 59 13 37" fill="#fff7dd" stroke="#775052" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 30q5-16 25-16 19 0 25 16-21-4-50 0" fill="#6caaa1" stroke="#775052" stroke-width="2.4"/><path d="M14 30q22-6 48 0-13 10-27 6Z" fill="#ce797f" stroke="#775052" stroke-width="2.3"/><path d="M35 18h7v6h-7z" fill="#fbd69b"/><path d="M27 42h.1m22 0h.1" stroke="#775052" stroke-width="4.6" stroke-linecap="round"/><path d="m35 46 3 2 3-2m-3 2q0 4 5 4m-5-4q-1 4-5 4" fill="none" stroke="#986066" stroke-width="1.7" stroke-linecap="round"/><path d="M19 47h6m27 0h6" stroke="#ee9d9e" stroke-width="3" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="machine">
+      <div class="machine-sign" lang="ja"><span aria-hidden="true" class="sign-flower"></span><span>全国の味めぐり</span><span class="sign-flower" aria-hidden="true"></span></div>
+      <div class="cabinet"><div class="display" id="display" aria-label="도시락 6종"></div></div>
+      <p id="selection" class="selected-slip"><small lang="ja">出 発 駅</small><span id="selected-region" lang="ja">駅弁をお選びください</span></p>
+      <div class="hardware">
+        <div class="payment">
+          <div class="meter"><span lang="ja">投入金額</span><output id="credit">¥0</output></div>
+          <button type="button" class="slot coin" data-value="100" aria-label="100엔 동전 넣기"><i></i><span>¥100</span></button>
+          <button type="button" class="slot note" data-value="1000" aria-label="1000엔 지폐 넣기"><i></i><span>¥1000</span></button>
+        </div>
+        <button type="button" class="purchase" id="buy" disabled><span lang="ja">購入</span><span>구매</span></button>
+      </div>
+      <button type="button" id="pickup" class="chute" disabled aria-label="배출구에서 도시락 집기"><span class="chute-label" lang="ja">商品取出口</span></button>
+    </div>
+    <p id="status" class="station-status" role="status">도시락을 고르고 동전이나 지폐를 넣어 주세요.</p>
+  </section>
+  <section class="train" id="train" hidden aria-label="열차 좌석">
+    <div class="car-number" lang="ja">指定席　<span>12 A</span></div>
+    <div class="window" aria-label="열차 창밖으로 스쳐 지나가는 일본 풍경"><div class="scenery"></div><div class="window-glint"></div></div>
+    <div class="table">
+      <div class="table-setting">
+        <div class="ticket"><span id="train-region" lang="ja"></span><b id="train-name"></b></div>
+        <span class="chopsticks" aria-hidden="true"></span><span class="tea" aria-hidden="true"></span>
+      </div>
+      <div id="meal"></div>
+      <p id="train-status" role="status"></p>
+      <button id="return" class="primary" type="button" hidden>플랫폼으로 돌아가기</button>
+    </div>
+  </section>
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title">
+    <div class="catalog-paper">
+      <div class="paper-head"><div><small lang="ja">旅の記録</small><h2 id="catalog-title" lang="ja">駅弁図鑑</h2></div><form method="dialog"><button class="icon-button" aria-label="도감 닫기" autofocus>×</button></form></div>
+      <p id="catalog-count"></p>
+      <div class="catalog-grid" id="collection"></div>
+      <section id="catalog-detail" class="catalog-detail" aria-label="도시락 상차림" hidden></section>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10152c">
+<title>道頓堀さんぽ · 도톤보리 산책</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../journey/base.css">
+<link rel="stylesheet" href="style.css">
+<script src="../journey/audio.js" defer></script>
+<script src="../journey/food.js" defer></script>
+<script src="assets/postcard-art.js" defer></script>
+<script src="walk.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="frame">
+  <header class="top">
+    <a class="icon-button" href="../index.html" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <h1 lang="ja">道頓堀さんぽ</h1>
+    <button class="icon-button sound" type="button" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 9q4 3 0 6m2-9q7 6 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+  </header>
+  <div id="view" class="viewport" aria-label="여행자가 직접 걸어 다니는 도톤보리 거리">
+    <div id="street" class="street">
+      <img id="background" class="background" src="assets/walk.webp" alt="">
+      <img class="background canal-backdrop" src="assets/street.webp" alt="">
+      <div class="neon" aria-hidden="true"></div>
+      <div class="crab-motion" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wheel-motion" aria-hidden="true"></div>
+      <div class="steam street-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="river-light" aria-hidden="true"></div>
+      <div class="pedestrians" aria-hidden="true"></div>
+      <div id="places"></div>
+      <span id="destination" class="destination" aria-hidden="true" hidden></span>
+      <canvas id="traveler" class="traveler" width="112" height="130" role="img" aria-label="밀짚모자와 분홍색 옷을 입은 여행자"></canvas>
+      <div class="boat" id="boat" aria-hidden="true"><span class="boat-art"><i></i><i></i><i></i><i></i></span><span lang="ja">遊覧船</span></div>
+    </div>
+  </div>
+  <footer class="walk-controls">
+    <div class="walk-location"><span id="location" lang="ja">戎橋</span><p id="walk-status">방향키 또는 돌길 터치·드래그</p></div>
+    <div class="navigation">
+      <div class="dpad" role="group" aria-label="여행자의 이동 방향">
+        <button type="button" class="direction" data-direction="up" aria-label="위로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+        <button type="button" class="direction" data-direction="left" aria-label="왼쪽으로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="direction" data-direction="down" aria-label="아래로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+        <button type="button" class="direction" data-direction="right" aria-label="오른쪽으로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="walk-actions">
+        <div id="walk-map" class="walk-map" aria-hidden="true"></div>
+        <button id="interact" class="action interact" type="button" disabled>가게에 다가가기</button>
+      </div>
+      <button id="journal" class="icon-button journal" type="button" aria-label="여행 기록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H6a2 2 0 0 1 0-4h12M5 4a2 2 0 0 0-2 2v12M8 8h7m-7 4h5"/></svg></button>
+    </div>
+  </footer>
+  <dialog id="visit" aria-labelledby="shop-title">
+    <article class="shop">
+      <header><h2 id="shop-title" lang="ja"></h2><form method="dialog"><button class="icon-button" aria-label="닫고 거리로 돌아가기" autofocus>×</button></form></header>
+      <div id="activity"></div>
+    </article>
+  </dialog>
+</main>
+</body>
+</html>

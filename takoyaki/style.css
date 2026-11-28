@@ -236,3 +236,31 @@ button:focus-visible, a:focus-visible { outline: 3px solid #6b6351; outline-offs
   .wait-meter i { animation-duration: var(--wait) !important; }
 }
 
+
+.stand{background:linear-gradient(120deg,#fff0db,#fff8ec 44%,#f6e7df);box-shadow:0 0 60px #a37e7340}
+.topbar{gap:6px}.home-link{margin-right:auto}
+.sound{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #c99085;background:#fff2de;color:#9a535b;padding:0}
+.sound svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.sound[data-on=true] .mute,.sound:not([data-on=true]) .wave{display:none}
+.stall{border-color:#a07172;border-radius:17px;box-shadow:0 3px #e4b7ab}
+.awning{height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:0 7px 3px;background:#cf8e87;border-top:3px solid #bd7976;border-bottom:1px solid #a97472}
+.awning span{display:block;text-align:center;font:bold clamp(10px,2dvh,20px) "Yu Mincho",serif;line-height:1.15;color:#ffe8b7;border:1px dashed #edbfab;border-top:0;background:#a85c67;border-radius:0 0 7px 7px}.awning span:nth-child(even){background:#bc6e74}
+.stall h1{background:#fce4cf;color:#9b515a;text-shadow:0 2px #fff2d8;border-color:#c8877c}
+.street{background:#57455c url("assets/stall.webp") 50% 59%/cover;border-color:#be8979}
+.street::before{background:linear-gradient(transparent,#3e29423b);opacity:1}
+.guest{filter:drop-shadow(1px 2px 2px #4c304972)}
+.guest-shirt{fill:var(--shirt,#86aa9b)}.guest-hair{fill:var(--hair,#674a49)}
+.guest[data-guest="1"],.guest[data-guest="4"]{--shirt:#d8a2af;--hair:#5d4a65}
+.guest[data-guest="2"],.guest[data-guest="5"]{--shirt:#e5c693;--hair:#7f534e}
+.guest[data-guest="3"]{--shirt:#a7a9cc;--hair:#504b62}
+.guest-eyes{transform-origin:50% 43%;animation:guest-blink 5.4s infinite}
+@keyframes guest-blink{0%,90%,96%,100%{scale:1 1}93%{scale:1 .15}}
+.guest-grin{display:none}.guest[data-happy="true"] .guest-smile{display:none}.guest[data-happy="true"] .guest-grin{display:block}
+.guest[data-happy="true"]{animation:happy-guest .48s ease-out}
+@keyframes happy-guest{45%{transform:translateY(-3%) rotate(-3deg)}}
+.order-ticket{background:#fff2db;border-color:#ddab9d;transform:rotate(2deg)}
+.order-ticket::before{border-color:#ddab9d}
+.menu-panel{background:#f6d9c5}.menu-choice{border-color:#e8bdae;background:#fff7e6}
+.kitchen{background:#fff5e5;border-color:#dfb29c}
+.workspace{background:repeating-linear-gradient(1deg,#9f605c12 0 1px,transparent 1px 6px),repeating-linear-gradient(0deg,#f1cdb1 0 44px,#dda98b 44px 46px,#f1d5b6 46px 82px);border-color:#d2a18c}
+@media(prefers-reduced-motion:reduce){.guest-eyes,.guest[data-happy="true"]{animation:none}}

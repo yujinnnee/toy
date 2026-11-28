@@ -1,0 +1,10 @@
+@font-face{font-family:Journey;src:url("../gacha-yokocho/assets/fonts/NanumSquareRoundB.woff2") format("woff2");font-display:swap}
+:root{font-family:Journey,"Yu Gothic","Meiryo","Malgun Gothic",sans-serif;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffbd5b;outline-offset:3px}a{color:inherit}button{touch-action:manipulation}img{display:block;max-width:100%}[hidden]{display:none!important}
+.frame{position:relative;width:min(100%,clamp(380px,55dvh,560px));min-height:100dvh;margin:auto;isolation:isolate}
+.icon-button{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid currentColor;border-radius:50%;background:none;color:inherit;text-decoration:none}
+.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.sound[data-on=true] .mute,.sound:not([data-on=true]) .wave{display:none}
+dialog{border:0;padding:0;max-width:none;max-height:none;background:transparent;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#12101687;backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}

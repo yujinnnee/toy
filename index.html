@@ -74,6 +74,16 @@
     .preview img:last-child { transform: scale(1.13) rotate(8deg); }
     .preview--takoyaki { grid-template-columns: 1fr; background: #fae6d9; }
     .preview--takoyaki img:only-child { transform: scale(.94) rotate(-7deg); }
+    .preview--taiyaki { grid-template-columns: 1fr; background: #f8ddc8; }
+    .preview--taiyaki img:only-child { width: 100%; height: 80px; object-fit: contain; transform: rotate(5deg); }
+    .preview--matcha { grid-template-columns: 1fr; background: #e5ead0; }
+    .preview--matcha img:only-child { width: 100%; height: 80px; object-fit: contain; transform: rotate(-5deg); }
+    .preview--ekiben, .preview--dotonbori { display: block; padding: 0; overflow: hidden; }
+    .preview--ekiben { background: #edd6ab; }
+    .preview--dotonbori { background: #20254b; }
+    .preview--ekiben img:only-child, .preview--dotonbori img:only-child { width: 100%; height: 80px; transform: none; }
+    .preview--ekiben img:only-child { object-fit: contain; padding: 3px; }
+    .preview--dotonbori img:only-child { object-fit: cover; object-position: 13% center; }
 
     .page-title { display: block; font-size: clamp(23px, 5vw, 30px); line-height: 1.15; }
     .page-summary { display: block; margin-top: 5px; color: #6c5a79; font-size: 16px; line-height: 1.38; }
@@ -104,6 +114,50 @@
             <span>
               <span class="page-title">토이 타코야끼</span>
               <span class="page-summary">직접 굽고 소스를 발라 손님에게 팔아요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="page-link" href="./ekiben/index.html">
+            <span class="preview preview--ekiben" aria-hidden="true">
+              <img src="./ekiben/assets/sendai.webp" alt="" width="435" height="409">
+            </span>
+            <span>
+              <span class="page-title">일본 기차 도시락 자판기</span>
+              <span class="page-summary">에키벤을 골라 달리는 기차에서 한 입씩 맛봐요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="page-link" href="./dotonbori/index.html">
+            <span class="preview preview--dotonbori" aria-hidden="true">
+              <img src="./dotonbori/assets/walk.webp" alt="" width="2172" height="724">
+            </span>
+            <span>
+              <span class="page-title">오사카 도톤보리 산책</span>
+              <span class="page-summary">여행자를 직접 움직여 네온 골목과 가게를 둘러봐요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="page-link" href="./taiyaki/index.html">
+            <span class="preview preview--taiyaki" aria-hidden="true">
+              <img src="./gacha-yokocho/assets/miniatures/food-1.webp" alt="" width="384" height="384">
+            </span>
+            <span>
+              <span class="page-title">토이 붕어빵</span>
+              <span class="page-summary">손님이 고른 속을 채우고 철판을 뒤집어 붕어빵을 구워요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="page-link" href="./matcha/index.html">
+            <span class="preview preview--matcha" aria-hidden="true">
+              <img src="./matcha/assets/cup.webp" alt="" width="240" height="177">
+            </span>
+            <span>
+              <span class="page-title">토이 말차 다방</span>
+              <span class="page-summary">차선으로 말차 거품을 내고 삼색 당고나 화과자를 곁들여요.</span>
             </span>
           </a>
         </li>

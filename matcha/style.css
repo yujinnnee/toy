@@ -1,0 +1,19 @@
+@font-face{font-family:Dongdong;src:url("../gacha-yokocho/assets/fonts/Cafe24Dongdong.woff2") format("woff2");font-display:swap}
+:root{font-family:Dongdong,"Malgun Gothic",sans-serif;background:#e2dfd1;color:#52624b;--moss:#55765c;--linen:#fff3d4}
+.frame{padding:max(14px,env(safe-area-inset-top)) 14px max(13px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:#d8e6ba url("assets/tearoom.webp") 50% 62%/cover;box-shadow:0 0 60px #5f615c62}
+.top{display:flex;justify-content:space-between;color:#606646;position:relative;z-index:2}.top div{display:flex;gap:5px}.top .icon-button{width:36px;height:36px;background:#fff2d8;border-color:#a9ab7e;box-shadow:0 3px #86907352}
+.nameplate{align-self:center;position:relative;margin:0 auto auto;padding:7px 21px 9px;border:2px solid #718669;background:#f3f0cf;color:#556e54;border-radius:11px;box-shadow:inset 0 0 0 3px #d6dcaf,0 4px #827a5e75;transform:rotate(-2deg);text-align:center}.nameplate p{font:bold .78rem "Yu Mincho",serif;letter-spacing:.12em;margin:0;color:#7c835b}.nameplate h1{font-size:clamp(2rem,9vw,3rem);line-height:1;margin:3px 0 0;font-weight:400;white-space:nowrap}
+.worktop{border:2px solid #8c9a73;border-radius:17px;padding:9px 12px 11px;background:#fff3d8ed;box-shadow:0 4px #827e656a,inset 0 0 0 3px #f5e5bf;display:grid;gap:5px;text-align:center}
+.drawing{height:clamp(137px,32dvh,296px);position:relative;border-radius:12px;background:repeating-linear-gradient(3deg,#8f744519 0 1px,transparent 1px 5px),radial-gradient(ellipse,#dfd2ad,#c0be91);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.drawing canvas{width:min(94%,50dvh,442px);height:auto;max-height:98%;object-fit:contain;pointer-events:none}.drawing #sweet{position:absolute;z-index:1;right:2%;bottom:5%;width:32%;filter:drop-shadow(1px 3px 3px #5b5e4759)}
+#whisk-zone{position:absolute;inset:2px;touch-action:none;cursor:grab;border-radius:12px}#whisk-zone.grabbed{cursor:grabbing}
+.worktop h2{margin:3px 0 0;font-weight:400;font-size:clamp(1.27rem,3.8dvh,2rem);color:#557656;line-height:1}.worktop p{margin:0;font-size:clamp(.92rem,2dvh,1.14rem);line-height:1.2;min-height:1.15em}
+.action{min-height:37px;border:1px solid #607f63;border-radius:9px;background:#81a080;color:#fff5d9;box-shadow:inset 0 2px #bbce9b,0 2px #65725f49;font-size:1.13rem}.action:hover{background:#698b6e}.action:active{translate:0 1px}
+.foam{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;text-align:left;color:#668063}.foam progress{width:100%;height:16px;accent-color:#82a86c}
+.sweet-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.sweet-choice{display:grid;justify-items:center;gap:0;padding:1px 2px 4px;min-width:0;background:#fff4d5;color:#6f624e;border:1px solid #d9b794;border-radius:8px;font-size:clamp(.78rem,3.6vw,1rem)}
+.sweet-choice:hover{background:#ffead0;border-color:#ca9877}
+.sweet-choice canvas{height:min(7dvh,55px);width:auto;max-width:100%;pointer-events:none}
+#book{width:min(91vw,410px);color:#5d724f}#book article{background:#f7edcf;padding:13px;border:2px solid #8f9e78;border-radius:13px;box-shadow:inset 0 0 0 4px #e0dfa9}
+#book header{display:flex;justify-content:space-between;align-items:center}#book h2{margin:0;font-weight:400}#book ul{list-style:none;display:grid;gap:4px;padding:0;margin-bottom:0}#book li{display:flex;align-items:center;justify-content:space-between;padding:1px 6px;background:#fff4d3;border:1px solid #d2c798;border-radius:7px}#book li canvas{width:54px;display:block}
+@media(max-height:620px){.nameplate h1{font-size:1.9rem}.nameplate{padding-block:5px}.frame{gap:8px}.top .icon-button{width:32px;height:32px}.worktop{padding:7px 8px}.drawing{height:clamp(125px,28dvh,178px)}}

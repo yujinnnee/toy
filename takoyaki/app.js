@@ -27,6 +27,9 @@
     pay: { title: '계산하기', hint: '손님이 내민 돈을 눌러 받아요.', tray: true },
     next: { title: '계산 완료!', hint: '잘 먹겠습니다!', action: '다음 손님 받기', tray: true },
   }
+  const visitors = ['유이', '하루', '나기', '루카', '마리', '소라']
+  const sound = journeyAudio(document.querySelector('.sound'), null)
+  const guest = document.querySelector('.guest')
 
   const octopusArtwork = `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="#634840" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
       <path d="M3 10c2-3 5-3 8 0 3 3 3 6 6 6 2 0 3-2 3-4 0-2-2-3-3-2-1 1-2 0-1-1 1-2 4-2 5 0 3 3 1 9-2 11-4 3-8 0-11-2l-4-4c-2-1-2-3-1-4Z" fill="#9f5d83"/>
@@ -76,6 +79,7 @@
 
   const register = restoreSales()
   let orderIndex = randomOrder()
+  let guestIndex = register.served % visitors.length
   let stage = 'pour'
   let selectedSauce = null
   let heldPointer = null
@@ -188,6 +192,9 @@
     hint.textContent = step.hint
     notice.textContent = ''
     receiptName.textContent = order.name
+    document.querySelector('#ticket-label').textContent = `${visitors[guestIndex]}의 주문`
+    guest.dataset.guest = guestIndex
+    guest.dataset.happy = String(stage === 'pay' || stage === 'next')
     receiptDetails.textContent = `6알 · ${yen(order.price)}`
     board.dataset.mode = step.tray ? 'tray' : 'pan'
     board.dataset.stage = stage
@@ -226,13 +233,20 @@
     if (stage === 'box') pieces.fill(4)
     render()
     const step = steps[stage]
-    if (step.duration) window.setTimeout(() => enter(step.next), step.duration)
+    if (step.duration) {
+      sound.play('sizzle')
+      window.setTimeout(() => {
+        sound.play('ready')
+        enter(step.next)
+      }, step.duration)
+    }
   }
 
   function workOn(button, keyboard) {
     const index = Number(button.dataset.index)
     const step = steps[stage]
     if (step.piece === undefined || pieces[index] !== step.piece) return
+    sound.play(({pour:'bill', fill:'click', flip:'step', box:'paper', sauce:'sauce'})[stage])
     if (toolMotions[step.tool]) moveTool(step.tool, button)
     if (stage === 'flip') {
       turns[index]++
@@ -256,6 +270,7 @@
   function sprinkle() {
     if (stage !== 'bonito') return
     pieces.fill(7)
+    sound.play('paper')
     enter('seasoning')
     gesture.replaceChildren()
     if (!reduceMotion.matches) {
@@ -284,6 +299,7 @@
       return
     }
     selectedSauce = index
+    sound.play('shop')
     enter('sauce')
     pieceButtons[0].focus({ preventScroll: true })
   }))
@@ -292,15 +308,19 @@
     if (stage === 'bonito') {
       sprinkle()
     } else if (stage === 'serve') {
+      sound.play('shop')
       enter('pay')
       action.focus({ preventScroll: true })
     } else if (stage === 'pay') {
       register.sales += menu[orderIndex].price
       register.served++
       saveRegister()
+      sound.play('coin')
       enter('next')
     } else if (stage === 'next') {
-      orderIndex = randomOrder()
+      orderIndex = (orderIndex + 1 + Math.floor(Math.random() * (menu.length - 1))) % menu.length
+      guestIndex = (guestIndex + 1) % visitors.length
+      if (!reduceMotion.matches) guest.animate([{opacity:.2,translate:'-15% 2%'},{opacity:1,translate:'0 0'}],{duration:340})
       selectedSauce = null
       pieces.fill(0)
       turns.fill(0)

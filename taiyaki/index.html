@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe9d2">
+<title>토이 붕어빵 · TOY STUDIO</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../journey/base.css">
+<link rel="stylesheet" href="style.css">
+<script src="../journey/audio.js" defer></script>
+<script src="fish.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="frame">
+  <header class="shop-header">
+    <a class="icon-button" href="../index.html" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <div><button class="icon-button sound" type="button" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 9q4 3 0 6m2-9q7 6 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <button id="recipe-book" class="icon-button" type="button" aria-label="레시피 기록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H6a2 2 0 0 1 0-4h12M5 4a2 2 0 0 0-2 2v12M8 8h7m-7 4h5"/></svg></button></div>
+  </header>
+  <section class="stall" aria-labelledby="stall-title">
+    <div class="noren" aria-hidden="true"><span>た</span><span>い</span><span>焼</span><span>き</span></div>
+    <h1 id="stall-title">토이 붕어빵</h1>
+    <div class="shop-window">
+      <div id="guest" class="guest" data-guest="0" aria-hidden="true">
+        <svg viewBox="0 0 120 114" aria-hidden="true">
+          <path class="ear" d="M27 55C5 45 9 18 29 24q13 3 16 16m47 14c22-10 17-37-3-31q-12 4-15 17"/>
+          <ellipse class="ear-inner" cx="27" cy="38" rx="8" ry="9"/><ellipse class="ear-inner" cx="94" cy="37" rx="8" ry="9"/>
+          <path class="shirt" d="M15 114Q17 85 42 78h36q27 8 28 36z"/>
+          <path class="head" d="M22 52q3-17 18-23 24-12 45 1 15 9 17 27 3 29-37 34-44 3-44-26z"/>
+          <ellipse class="muzzle" cx="62" cy="70" rx="19" ry="13"/>
+          <path class="hair" d="M52 29q-4-13 6-12m4 11q2-12 12-9"/>
+          <g class="eyes"><ellipse cx="47" cy="58" rx="3" ry="4.2"/><ellipse cx="77" cy="58" rx="3" ry="4.2"/></g>
+          <path class="smile" d="m58 66 4 4 4-4m-4 4q1 8 8 4m-8-4q-2 8-8 4"/>
+          <path class="blush" d="M32 69h7m45 0h7"/>
+          <path class="scarf" d="M38 87q20 10 43-1l5 9q-8 5-15 6l3 13H62l-4-12q-15-1-23-7z"/>
+          <path class="seam" d="M46 92q12 6 27 2"/>
+        </svg>
+      </div>
+      <section class="ticket" aria-label="손님 주문"><small id="guest-name"></small><b id="order"></b><span id="order-price"></span></section>
+    </div>
+    <div class="register" aria-label="영업 현황"><span>매출 <b id="sales">0엔</b></span><span>손님 <b id="served">0명</b></span></div>
+  </section>
+  <section class="kitchen" aria-labelledby="step">
+    <header class="stage"><div><h2 id="step"></h2><p id="hint"></p></div><span id="count"></span></header>
+    <div class="fillings" aria-label="붕어빵 속재료" id="fillings"></div>
+    <div class="counter">
+      <span class="heat-light" aria-hidden="true"></span>
+      <div class="iron" id="iron">
+        <div class="hinge" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="molds" id="molds"></div>
+        <div class="lid" aria-hidden="true"><span lang="ja">たい焼</span><i></i></div>
+      </div>
+      <div class="cook-progress" id="progress" aria-hidden="true" hidden><i></i></div>
+      <div class="bag" id="bag" aria-label="붕어빵 종이봉투" hidden><span lang="ja">たいやき</span><div id="packed"></div></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <button id="action" type="button" class="primary" hidden></button>
+      <p id="notice" role="status"></p>
+    </div>
+  </section>
+</main>
+<dialog id="recipes" aria-labelledby="recipe-title"><div class="book">
+  <header><div><small lang="ja">おやつ帳</small><h2 id="recipe-title">붕어빵 레시피</h2></div><form method="dialog"><button class="icon-button" aria-label="레시피 닫기" autofocus>×</button></form></header>
+  <ul id="recipe-list"></ul>
+</div></dialog>
+</body>
+</html>
