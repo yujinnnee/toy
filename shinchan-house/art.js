@@ -23,7 +23,7 @@ function pencil(canvas,width,height) {
   };
 }
 
-function paintHouseVisitor(canvas,face,phase,blink,salute=false) {
+function paintHouseVisitor(canvas,face,phase,blink) {
   const {ctx,shape,oval,line}=pencil(canvas,124,140);
   const side=face==="left"||face==="right";
   const back=face==="up";
@@ -53,19 +53,18 @@ function paintHouseVisitor(canvas,face,phase,blink,salute=false) {
     ctx.quadraticCurveTo(49,116,35,112);ctx.quadraticCurveTo(36,103,36,94);
     ctx.closePath();
   },ink,1.45);
-  const swing=kick*.51;
-  const left=salute?[[36,73],[24,64],[17,46],[19,31],[34,29]]:[[34,69],[26+swing,80],[27+swing,91]];
-  line(left,ink,salute?10:10.7);
-  line(left,skin,salute?8:8.4);
-  oval(left.at(-1)[0],left.at(-1)[1],4,4.6,skin,ink);
-  const right=salute?[[91,73],[99,86],[90,99]]:[[89,69],[98-swing,80],[100-swing,90]];
-  line(right,ink,10.6);line(right,skin,8);
-  oval(right[2][0],right[2][1],4.3,4.5,skin,ink);
+  const swing=kick*.52;
+  for(const [shoulder,wrist] of [[34,33+swing],[90,91-swing]]){
+    const arm=[[shoulder,70],[(shoulder+wrist)/2,83],[wrist,93]];
+    line(arm,ink,10);
+    line(arm,skin,8);
+    oval(wrist,93,4.2,4.4,skin,ink);
+  }
   shape(shirt,()=>{
-    ctx.moveTo(41,55);ctx.quadraticCurveTo(30,56,21,69);ctx.lineTo(32,82);
+    ctx.moveTo(41,55);ctx.quadraticCurveTo(31,57,27,69);ctx.lineTo(30,80);
     ctx.lineTo(39,76);ctx.quadraticCurveTo(39,90,35,101);
     ctx.quadraticCurveTo(47,103,61,100);ctx.quadraticCurveTo(75,96,91,96);
-    ctx.quadraticCurveTo(87,85,86,77);ctx.lineTo(94,82);ctx.lineTo(104,70);
+    ctx.quadraticCurveTo(87,85,86,77);ctx.lineTo(95,80);ctx.lineTo(98,69);
     ctx.quadraticCurveTo(98,58,83,55);ctx.closePath();
   },ink,1.5);
 
@@ -124,9 +123,14 @@ function paintHouseVisitor(canvas,face,phase,blink,salute=false) {
     oval(side?54:47.7,39.7,3.6,2.8,"#fffdf6");
     oval(side?82:76.8,40.4,3.75,2.85,"#fffdf6");
   }
-  shape(null,()=>{
-    ctx.moveTo(side?76:53,72);ctx.quadraticCurveTo(side?82:60,67,side?88:66,71);
-  },"#875e53",1.35);
+  const smileX=side?83:60;
+  shape("#a9464d",()=>{
+    ctx.moveTo(smileX-9,66);
+    ctx.quadraticCurveTo(smileX,70,smileX+9,66);
+    ctx.quadraticCurveTo(smileX+6,75,smileX,75);
+    ctx.quadraticCurveTo(smileX-6,75,smileX-9,66);
+    ctx.closePath();
+  },ink,1.4);
   ctx.restore();
 }
 

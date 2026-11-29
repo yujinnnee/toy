@@ -129,11 +129,10 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   function paint(now,moving) {
     const phase=moving&&!reduced.matches?walked/7.1:0;
     const blink=!moving&&!reduced.matches&&now%5100>4950;
-    const salute=position.face==="down"&&!moving&&!reduced.matches&&now%6900>5640;
-    const key=`${position.face}:${Math.floor(phase*7)}:${blink}:${salute}`;
+    const key=`${position.face}:${Math.floor(phase*7)}:${blink}`;
     if(key!==rendered){
       rendered=key;
-      paintHouseVisitor(player,position.face,phase,blink,salute);
+      paintHouseVisitor(player,position.face,phase,blink);
     }
   }
   function step(now) {
