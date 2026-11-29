@@ -66,6 +66,15 @@ function renderRoom(id,previous) {
     button.style.setProperty("--x",spot.pin[0]+"%");
     button.style.setProperty("--y",spot.pin[1]+"%");
     button.innerHTML=`<span>${spot.label}</span>`;
+    if(spot.id==="snack"){
+      const box=document.createElement("canvas");
+      box.className="room-snack";
+      box.width=280;
+      box.height=380;
+      box.setAttribute("aria-hidden","true");
+      paintHouseChocobi(box);
+      button.append(box);
+    }
     button.onclick=()=>walking.walkTo(spot);
     return button;
   }));
@@ -221,7 +230,8 @@ function television() {
 }
 function snackBox() {
   let bites=0;
-  const button=panel('<div class="snack-box"><b>초코비</b><span class="bag-stars" aria-hidden="true"><i></i><i></i><i></i></span></div>',"봉지를 열자 별 모양 과자가 나왔어요.","별 과자 한입");
+  const button=panel('<div class="snack-box"><canvas id="chocobi-package" width="420" height="570" role="img" aria-label="연두색 육각 초코비 상자"></canvas><span class="bag-stars" aria-hidden="true"><i></i><i></i><i></i></span></div>',"상자 옆에 별 모양 과자 세 개가 있어요.","별 과자 한입");
+  paintHouseChocobi(el("chocobi-package"));
   const stars=content.querySelectorAll(".bag-stars i");
   button.onclick=()=>{
     stars[bites].classList.add("gone");

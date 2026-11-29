@@ -59,6 +59,12 @@
   transform-origin:50% 93%;filter:drop-shadow(0 1px 1px #795b5460);
 }
 .yard-dog {left:41%;top:86%;transform:translate(-50%,-82%);width:clamp(56px,10.5dvh,87px);z-index:1}
+.pin[data-spot="snack"] {overflow:visible}
+.room-snack {
+  position:absolute;left:50%;bottom:92%;width:clamp(43px,17vw,72px);height:auto;
+  transform:translateX(-50%) rotate(8deg);
+  filter:drop-shadow(1px 2px 1px #6d836458);
+}
 .foot-target {
   position:absolute;z-index:2;left:47%;top:91%;width:21px;height:9px;transform:translate(-50%,-50%);
   border-radius:50%;background:#fff0b556;border:1.5px solid #fff2c8;pointer-events:none;
@@ -139,14 +145,19 @@ dialog {width:min(94vw,440px);max-height:86dvh;overflow:auto;color:#684c5d}
 .television i,.television b {position:absolute;right:5%;top:18%;width:20px;aspect-ratio:1;border:2px solid #151e2a;border-radius:50%;background:#788793;box-shadow:inset -2px 0 #a9bdc2}
 .television b{top:49%;height:31px;width:18px;border-radius:3px;background:repeating-linear-gradient(#212936 0 2px,#6c7883 3px 5px)}
 .snack-box {
-  display:grid;place-items:center;background:#d7e7b4;
+  display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;
+  padding:4px 8px;background:radial-gradient(ellipse at 45% 48%,#fbf5ce,#d4e5ad);
 }
-.snack-box>b {
-  display:grid;place-items:center;align-self:end;width:33%;min-height:51%;transform:rotate(-5deg);
-  color:#fff2bc;background:linear-gradient(128deg,#8bb472,#59886d);border:2px solid #6f8965;
-  border-radius:8px;box-shadow:8px 4px #557c68,inset 0 0 0 4px #b4cb82;font-size:clamp(1.3rem,6vw,2rem);
+.snack-box canvas {
+  display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;
+  transform:rotate(-7deg);filter:drop-shadow(3px 4px 2px #72875273);
 }
-.bag-stars {display:flex;gap:6px;align-self:start;padding-top:8px}
+.bag-stars {
+  display:flex;align-items:center;justify-content:center;gap:6px;aspect-ratio:1.9;
+  padding:6px;border:1px solid #c09977;border-radius:50%;
+  background:radial-gradient(ellipse,#fff5dc 0 58%,#ecd19d 59% 63%,#fff1cc 67%);
+  box-shadow:0 4px #b5a57870;
+}
 .bag-stars i {
   width:clamp(23px,7vw,31px);aspect-ratio:1;background:radial-gradient(at 30% 24%,#faca88,#ae6b49);
   clip-path:polygon(50% 0,64% 31%,100% 38%,75% 63%,81% 100%,50% 83%,17% 100%,24% 63%,0 38%,34% 31%);

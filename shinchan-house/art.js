@@ -195,6 +195,83 @@ function paintHouseDog(canvas,phase=0,running=false) {
 }
 
 
+function paintHouseChocobi(canvas) {
+  const {ctx,shape,oval,line}=pencil(canvas,140,190);
+  const ink="#242815",green="#9dcc20",rim="#50751e",pink="#ef316b";
+  function panel(points,fill,stroke=ink,width=1.8) {
+    shape(fill,()=>{
+      ctx.moveTo(...points[0]);
+      points.slice(1).forEach(point=>ctx.lineTo(...point));
+      ctx.closePath();
+    },stroke,width);
+  }
+  panel([[15,28],[39,15],[94,15],[117,28],[117,153],[96,172],[42,172],[15,153]],green,rim,4);
+  panel([[18,30],[40,18],[94,18],[114,30],[114,151],[95,169],[43,169],[18,151]],green,ink);
+  panel([[19,30],[41,18],[94,18],[114,30],[103,35],[29,35]],"#a8d631",ink,1.5);
+  panel([[19,31],[25,37],[25,150],[42,163],[95,163],[112,150],[114,151],[95,169],[43,169],[18,151]],
+    "#75aa26",null);
+  line([[21,38],[21,143]],"#d6ea70",1.35);
+  line([[108,38],[108,148]],"#80b52b",1.15);
+  oval(66.5,28,4.7,4.7,"#fffde8");
+
+  for(const [x,y,a,b] of [[22,85,7,9],[24,93,6,8],[30,138,7,6],[105,101,7,8],[104,111,6,6],[106,131,5,7]]){
+    oval(x,y,a,b,"#fedb63",ink);
+    oval(x-1.5,y-1.5,a*.44,b*.37,"#fff1a4");
+  }
+
+  // The four hand-lettered katakana strokes follow the angled package art.
+  const print="#241d17";
+  line([[33,52],[48,42],[53,44]],print,5.2);
+  line([[34,64],[62,60]],print,6.0);
+  shape(null,()=>{ctx.moveTo(48,53);ctx.quadraticCurveTo(50,70,42,80);},print,5.8);
+  line([[56,73],[66,72],[66,83],[55,86]],print,4.4);
+  line([[56,79],[66,77]],print,3.5);
+  line([[67,55],[81,59],[77,74],[65,71]],print,4.8);
+  line([[89,52],[86,68],[91,76],[96,80],[103,75]],print,5.4);
+  line([[86,69],[101,62]],print,5.35);
+  line([[98,51],[102,54]],print,3.85);
+  line([[104,51],[108,54]],print,3.85);
+
+  shape(pink,()=>{
+    ctx.moveTo(53,136);ctx.quadraticCurveTo(60,132,77,135);
+    ctx.quadraticCurveTo(83,143,83,150);ctx.quadraticCurveTo(91,150,95,158);
+    ctx.quadraticCurveTo(98,163,94,164);ctx.lineTo(83,164);ctx.lineTo(82,161);
+    ctx.lineTo(70,161);ctx.lineTo(69,165);ctx.lineTo(55,165);ctx.lineTo(53,161);
+    ctx.quadraticCurveTo(43,163,39,159);ctx.quadraticCurveTo(39,155,47,153);
+    ctx.quadraticCurveTo(48,143,53,136);
+  },ink);
+  shape("#d91456",()=>{
+    ctx.moveTo(76,142);ctx.quadraticCurveTo(80,151,91,153);
+    ctx.lineTo(94,158);ctx.lineTo(88,158);ctx.quadraticCurveTo(76,151,76,142);
+  },null);
+  shape(pink,()=>{
+    ctx.moveTo(49,112);ctx.quadraticCurveTo(47,108,50,105);
+    ctx.quadraticCurveTo(54,98,63,102);ctx.quadraticCurveTo(69,96,78,102);
+    ctx.quadraticCurveTo(86,103,87,110);ctx.quadraticCurveTo(91,115,90,126);
+    ctx.quadraticCurveTo(94,131,88,137);ctx.quadraticCurveTo(76,146,55,141);
+    ctx.quadraticCurveTo(34,139,29,129);ctx.quadraticCurveTo(27,123,33,119);
+    ctx.quadraticCurveTo(39,120,43,116);ctx.quadraticCurveTo(43,112,49,112);
+  },ink,2);
+  oval(58,105,9.2,7.4,"#fff5da",ink);
+  oval(74,104,9.1,7.4,"#fff5da",ink);
+  line([[51,104],[60,107],[66,107]],ink,1.75);
+  line([[68,106],[76,104],[82,102]],ink,1.75);
+  oval(60,106.5,1.55,1.95,ink);
+  oval(73,106,1.55,1.95,ink);
+  line([[47,118],[52,118]],ink,2.1);
+  shape("#fff7df",()=>{
+    ctx.moveTo(33,125);ctx.quadraticCurveTo(55,123,74,120);
+    ctx.quadraticCurveTo(84,119,84,127);ctx.quadraticCurveTo(85,135,74,135);
+    ctx.lineTo(36,135);ctx.quadraticCurveTo(32,132,33,125);
+  },ink,2);
+  line([[44,125],[45,135]],ink,1.7);
+  line([[55,124],[56,135]],ink,1.7);
+  line([[65,123],[67,134]],ink,1.7);
+  line([[75,122],[77,133]],ink,1.7);
+  line([[54,146],[57,152],[53,156]],ink,1.45);
+  line([[72,148],[74,152],[70,154]],ink,1.45);
+}
+
 function paintHouseCurry(canvas,amount,time) {
   const {ctx,shape,oval,line,shade}=pencil(canvas,230,153);
   oval(115,124,92,15,"#8d674d41");

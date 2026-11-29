@@ -29,7 +29,7 @@ const houseRooms = {
     ko:"거실", jp:"居間", tint:"#87a170", neighbors:["entry","kitchen","yard"],
     spots:[
       {id:"tv",label:"텔레비전",pin:[16,39],foot:[22,83]},
-      {id:"snack",label:"초코비",pin:[86,75],foot:[83,86]},
+      {id:"snack",label:"초코비",pin:[87,80],foot:[83,86]},
       {door:"yard",label:"마당으로",pin:[53,42],foot:[49,80]},
       {door:"entry",label:"현관으로",pin:[18,94],foot:[16,93]},
       {door:"kitchen",label:"부엌으로",pin:[86,93],foot:[87,93]}
