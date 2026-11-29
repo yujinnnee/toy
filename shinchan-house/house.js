@@ -1,18 +1,16 @@
 const houseRooms = {
   front: {
-    ko:"집 앞", jp:"家の前", tint:"#6483ad", floor:[84,95], neighbors:["entry","yard","street"],
+    ko:"집 앞", jp:"家の前", tint:"#6483ad", floor:[83,95], neighbors:["entry","street"],
     spots:[
-      {door:"entry",label:"현관으로",pin:[75,64],foot:[77,85]},
-      {door:"yard",label:"마당 옆길",pin:[15,86],foot:[15,87]},
+      {door:"entry",label:"현관으로",pin:[75,64],foot:[77,83],gate:[67,57,90,83.5]},
       {door:"street",label:"골목으로",pin:[86,93],foot:[84,93]}
     ]
   },
   yard: {
-    ko:"마당", jp:"庭", tint:"#4b875b", neighbors:["front","living"],
+    ko:"마당", jp:"庭", tint:"#4b875b", neighbors:["living"],
     spots:[
       {id:"dog",label:"흰둥이",pin:[41,74],foot:[43,88]},
-      {door:"living",label:"거실 미닫이문",pin:[75,63],foot:[77,81]},
-      {door:"front",label:"집 앞 옆길로",pin:[15,74],foot:[12,83]}
+      {door:"living",label:"거실 미닫이문",pin:[75,63],foot:[77,81]}
     ]
   },
   entry: {
@@ -82,10 +80,15 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   const pressed=new Set();
   const fingers=new Map();
   const position={x:47,y:91,face:"up"};
-  let spots=[],floor=[79,95],goal=null,walked=0,recentStep=0,priorTime,rendered="";
+  let spots=[],floor=[79,95],gateSpot,goal=null,walked=0,recentStep=0,priorTime,rendered="";
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const bounds=()=>({width:Math.max(1,stage.clientWidth),height:Math.max(1,stage.clientHeight)});
   let lastNear;
+  function gateAt(x,y) {
+    if(!gateSpot)return;
+    const [left,top,right,bottom]=gateSpot.gate;
+    if(x>=left && x<=right && y>=top && y<=bottom)return gateSpot;
+  }
   function near() {
     const {width,height}=bounds();
     return spots.map(spot=>[spot,Math.hypot((spot.foot[0]-position.x)*width/100,(spot.foot[1]-position.y)*height/100)])
@@ -111,7 +114,7 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   }
   function walkTo(spot) {
     if(blocked())return;
-    if(near()===spot && !goal) {onArrive(spot);return;}
+    if(!spot.gate && near()===spot && !goal) {onArrive(spot);return;}
     go(...spot.foot,spot);
   }
   function stop() {
@@ -121,6 +124,7 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   function place(roomSpots,x,y,face,walkable=[79,95]) {
     stop();
     spots=roomSpots;
+    gateSpot=spots.find(spot=>spot.gate);
     floor=walkable;
     position.x=x;position.y=clamp(y,...floor);
     position.face=face;
@@ -161,8 +165,9 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
           if(walked-recentStep>39){onFootstep();recentStep=walked;}
           update();
         }
-        if(arrival){
-          const destination=goal.spot;
+        const enteredGate=moving && gateAt(nextX,nextY);
+        if(enteredGate || arrival){
+          const destination=enteredGate || goal.spot;
           clear();
           if(destination)onArrive(destination);
         }
@@ -192,8 +197,11 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   stage.addEventListener("click",event=>{
     if(blocked()||event.target.closest("button"))return;
     const rect=stage.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width*100;
     const y=(event.clientY-rect.top)/rect.height*100;
-    if(y>74)go((event.clientX-rect.left)/rect.width*100,y);
+    const entrance=gateAt(x,y);
+    if(entrance)walkTo(entrance);
+    else if(y>74)go(x,y);
   });
   document.querySelectorAll(".direction").forEach(button=>{
     const direction=button.dataset.direction;
