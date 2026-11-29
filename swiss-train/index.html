@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142932">
+  <meta name="description" content="스위스 산악열차 창가에 앉아 알프스의 풍경을 감상해요.">
+  <title>SWISS TRAIN · TOY STUDIO</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="preload" href="assets/meadow.webp" as="image">
+  <link rel="stylesheet" href="../journey/touch.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="journey.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="train-app">
+    <header class="train-header">
+      <a class="bare" href="../index.html" aria-label="토이 스튜디오로"><canvas data-icon="home" width="48" height="48" aria-hidden="true"></canvas></a>
+      <div class="heading">
+        <h1>SWISS TRAIN</h1>
+        <p id="segment">필리주르 목장</p>
+      </div>
+      <button type="button" class="bare" id="sound" aria-label="소리 켜기" aria-pressed="false"><canvas data-icon="mute" width="48" height="48" aria-hidden="true"></canvas></button>
+    </header>
+
+    <section class="carriage" id="carriage" aria-label="산악열차 창가 좌석">
+      <div class="interior">
+        <canvas class="vista" id="vista" role="img" aria-label="필리주르의 초원과 알프스 풍경"></canvas>
+        <img class="cabin-art" src="assets/cabin.webp" alt="">
+        <div class="cabin-light" aria-hidden="true"></div>
+        <button type="button" class="window-touch" id="window" aria-label="창밖 풍경 크게 보기" aria-pressed="false">
+          <span class="window-icon"><canvas data-icon="expand" width="44" height="44" aria-hidden="true"></canvas></span>
+        </button>
+        <div class="table-props" id="props">
+          <button type="button" class="prop ticket" id="ticket" aria-label="기차표로 여행 경로 보기">
+            <canvas width="360" height="200" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" class="prop coffee" id="coffee" aria-label="커피 한 모금 마시기">
+            <canvas width="320" height="240" aria-hidden="true"></canvas>
+            <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button type="button" class="prop chocolate" id="chocolate" aria-label="초콜릿 한 조각 먹기">
+            <canvas width="350" height="220" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" class="prop camera" id="camera" aria-label="현재 풍경을 사진으로 저장하기">
+            <canvas width="350" height="223" aria-hidden="true"></canvas>
+          </button>
+        </div>
+      </div>
+
+      <div class="climate" aria-label="여행 분위기" role="group">
+        <button type="button" class="climate-button" id="time" aria-label="시간대 바꾸기, 현재 낮">
+          <canvas data-icon="sun" width="40" height="40" aria-hidden="true"></canvas><span>낮</span>
+        </button>
+        <button type="button" class="climate-button" id="weather" aria-label="날씨 바꾸기, 현재 맑음">
+          <canvas data-icon="clear" width="40" height="40" aria-hidden="true"></canvas><span>맑음</span>
+        </button>
+      </div>
+      <p class="toast" id="toast" aria-hidden="true" hidden></p>
+      <div class="flash" id="flash" aria-hidden="true" hidden></div>
+      <span class="sr-only" id="announcement" role="status"></span>
+    </section>
+  </main>
+
+  <dialog id="route" aria-labelledby="route-title">
+    <section class="route-card">
+      <header>
+        <div><p>ALBULA / BERNINA</p><h2 id="route-title">여행 경로</h2></div>
+        <form method="dialog"><button type="submit" class="route-close" aria-label="닫기">×</button></form>
+      </header>
+      <ol id="stops"></ol>
+      <button class="play-button" type="button" id="play">여행 일시 정지</button>
+    </section>
+  </dialog>
+</body>
+</html>
