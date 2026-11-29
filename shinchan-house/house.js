@@ -1,30 +1,31 @@
 const houseRooms = {
   yard: {
-    ko:"마당", jp:"庭", tint:"#6f9775", neighbors:["entry","living"],
+    ko:"마당", jp:"庭", tint:"#4b875b", floor:[84,95], neighbors:["entry","living","street"],
     spots:[
-      {id:"dog",label:"흰둥이",pin:[25,77],foot:[25,87]},
-      {door:"entry",label:"현관으로",pin:[73,53],foot:[64,82]},
-      {door:"living",label:"마루 창문",pin:[32,55],foot:[38,82]}
+      {id:"dog",label:"흰둥이",pin:[22,76],foot:[23,87]},
+      {door:"entry",label:"현관으로",pin:[75,64],foot:[77,85]},
+      {door:"living",label:"거실 창문",pin:[40,59],foot:[38,85]},
+      {door:"street",label:"대문 밖으로",pin:[86,93],foot:[84,93]}
     ]
   },
   entry: {
-    ko:"현관", jp:"玄関", tint:"#bb8963", neighbors:["yard","living","kitchen"],
+    ko:"현관", jp:"玄関", tint:"#478cac", neighbors:["yard","living","kitchen"],
     spots:[
-      {id:"shoes",label:"작은 신발",pin:[29,68],foot:[23,86]},
-      {id:"phone",label:"집 전화기",pin:[79,47],foot:[76,82]},
-      {door:"living",label:"거실로",pin:[23,48],foot:[36,82]},
-      {door:"kitchen",label:"부엌으로",pin:[55,42],foot:[54,81]},
+      {id:"shoes",label:"작은 신발",pin:[19,84],foot:[23,86]},
+      {id:"phone",label:"집 전화기",pin:[83,37],foot:[76,82]},
+      {door:"living",label:"거실로",pin:[37,44],foot:[36,82]},
+      {door:"kitchen",label:"부엌으로",pin:[54,30],foot:[54,81]},
       {door:"yard",label:"마당으로",pin:[76,94],foot:[79,93]}
     ]
   },
   living: {
     ko:"거실", jp:"居間", tint:"#87a170", neighbors:["entry","kitchen","yard"],
     spots:[
-      {id:"tv",label:"텔레비전",pin:[17,48],foot:[22,83]},
-      {id:"snack",label:"초코비",pin:[67,55],foot:[64,86]},
+      {id:"tv",label:"텔레비전",pin:[16,39],foot:[22,83]},
+      {id:"snack",label:"초코비",pin:[86,75],foot:[83,86]},
       {door:"yard",label:"마당 창문",pin:[53,42],foot:[49,80]},
       {door:"entry",label:"현관으로",pin:[18,94],foot:[16,93]},
-      {door:"kitchen",label:"부엌으로",pin:[86,47],foot:[87,90]}
+      {door:"kitchen",label:"부엌으로",pin:[86,93],foot:[87,93]}
     ]
   },
   kitchen: {
@@ -44,6 +45,13 @@ const houseRooms = {
       {id:"futon",label:"접어 둔 이불",pin:[82,56],foot:[74,81]},
       {door:"kitchen",label:"부엌으로",pin:[80,93],foot:[79,93]}
     ]
+  },
+  street: {
+    ko:"집 앞 골목", jp:"家の前", tint:"#557eab", neighbors:["yard"],
+    spots:[
+      {id:"car",label:"아빠 자동차",pin:[43,56],foot:[46,85]},
+      {door:"yard",label:"대문 안으로",pin:[87,49],foot:[82,82]}
+    ]
   }
 };
 
@@ -56,7 +64,8 @@ const houseFinds = {
   curry:"보글보글 카레",
   fridge:"냉장고 쪽지",
   toys:"장난감 정리",
-  futon:"다다미에 이불 펴기"
+  futon:"다다미에 이불 펴기",
+  car:"집 앞 초록 자동차"
 };
 
 function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
@@ -66,7 +75,7 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   const pressed=new Set();
   const fingers=new Map();
   const position={x:47,y:91,face:"up"};
-  let spots=[],goal=null,walked=0,recentStep=0,priorTime,rendered="";
+  let spots=[],floor=[79,95],goal=null,walked=0,recentStep=0,priorTime,rendered="";
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const bounds=()=>({width:Math.max(1,stage.clientWidth),height:Math.max(1,stage.clientHeight)});
   let lastNear;
@@ -88,12 +97,13 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
   function clear() {goal=null;target.hidden=true;}
   function go(x,y,spot) {
     if(blocked())return;
-    goal={x:clamp(x,7,93),y:clamp(y,79,95),spot};
+    goal={x:clamp(x,7,93),y:clamp(y,...floor),spot};
     target.style.left=goal.x+"%";
     target.style.top=goal.y+"%";
     target.hidden=false;
   }
   function walkTo(spot) {
+    if(blocked())return;
     if(near()===spot && !goal) {onArrive(spot);return;}
     go(...spot.foot,spot);
   }
@@ -101,20 +111,22 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
     clear();pressed.clear();fingers.clear();
     for(const button of document.querySelectorAll(".direction.held"))button.classList.remove("held");
   }
-  function place(roomSpots,x,y,face) {
+  function place(roomSpots,x,y,face,walkable=[79,95]) {
     stop();
     spots=roomSpots;
-    position.x=x;position.y=y;
+    floor=walkable;
+    position.x=x;position.y=clamp(y,...floor);
     position.face=face;
     update(true);
   }
   function paint(now,moving) {
     const phase=moving&&!reduced.matches?walked/7.1:0;
     const blink=!moving&&!reduced.matches&&now%5100>4950;
-    const key=`${position.face}:${Math.floor(phase*7)}:${blink}`;
+    const salute=position.face==="down"&&!moving&&!reduced.matches&&now%6900>5640;
+    const key=`${position.face}:${Math.floor(phase*7)}:${blink}:${salute}`;
     if(key!==rendered){
       rendered=key;
-      paintHouseVisitor(player,position.face,phase,blink);
+      paintHouseVisitor(player,position.face,phase,blink,salute);
     }
   }
   function step(now) {
@@ -134,7 +146,7 @@ function moveAroundHouse({stage,player,target,onNearby,onArrive,blocked}) {
         const distance=dt*165;
         const arrival=goal && gap<=distance;
         const nextX=arrival?goal.x:clamp(position.x+dx/gap*distance/width*100,7,93);
-        const nextY=arrival?goal.y:clamp(position.y+dy/gap*distance/height*100,79,95);
+        const nextY=arrival?goal.y:clamp(position.y+dy/gap*distance/height*100,...floor);
         moving=nextX!==position.x||nextY!==position.y;
         if(moving){
           position.face=Math.abs(dx)>Math.abs(dy)*.85?(dx>0?"right":"left"):(dy>0?"down":"up");

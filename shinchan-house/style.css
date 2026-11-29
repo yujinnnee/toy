@@ -30,10 +30,11 @@
 .stage {
   position:relative;isolation:isolate;overflow:hidden;min-height:0;background:#b5c499;touch-action:manipulation;
 }
-.scene {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.scene,.threshold {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.threshold {z-index:6}
 .stage::after {
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(#734e5017,transparent 26%,transparent 77%,#a86e5745);
+  background:linear-gradient(#2737630b,transparent 20%,transparent 91%,#24384c13);
 }
 .room-tab {
   position:absolute;left:9px;top:9px;z-index:1;padding:3px 8px;border:1px solid #fff0c7;
@@ -53,11 +54,11 @@
 .pin.door::before {width:6px;border-radius:1px;background:#ffe1a5;box-shadow:none;transform:rotate(45deg)}
 .pin:hover,.pin:focus-visible {background:#edc1ab;color:#6e4a5b}
 .player,.yard-dog {
-  position:absolute;z-index:3;left:47%;top:91%;width:clamp(60px,9.5dvh,88px);
+  position:absolute;z-index:3;left:47%;top:91%;width:clamp(74px,12.1dvh,107px);
   height:auto;pointer-events:none;transform:translate(-50%,-87%) scale(calc(.86 + var(--depth,0) * .2));
   transform-origin:50% 88%;filter:drop-shadow(0 1px 1px #795b5460);
 }
-.yard-dog {left:25%;top:86%;transform:translate(-50%,-82%);width:clamp(45px,8.5dvh,78px);z-index:1}
+.yard-dog {left:22%;top:87%;transform:translate(-50%,-82%);width:clamp(56px,10.5dvh,87px);z-index:1}
 .foot-target {
   position:absolute;z-index:2;left:47%;top:91%;width:21px;height:9px;transform:translate(-50%,-50%);
   border-radius:50%;background:#fff0b556;border:1.5px solid #fff2c8;pointer-events:none;
@@ -102,10 +103,11 @@ dialog {width:min(94vw,440px);max-height:86dvh;overflow:auto;color:#684c5d}
 .activity-status {margin:0;font-size:clamp(.88rem,3.7vw,1.03rem);min-height:1.15em}
 #room-map,#findings {list-style:none;padding:0;margin:7px 0 0;display:grid;gap:4px}
 #room-map {
-  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"yard living living" "yard entry kitchen" "yard entry tatami";
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"street yard living" "street entry kitchen" "street entry tatami";
   padding:4px;border:1px solid #d5b596;border-radius:8px;background:#eadabc;
 }
 #room-map li[data-room=yard]{grid-area:yard;align-content:center}
+#room-map li[data-room=street]{grid-area:street;align-content:center}
 #room-map li[data-room=entry]{grid-area:entry;align-content:center}
 #room-map li[data-room=living]{grid-area:living}
 #room-map li[data-room=kitchen]{grid-area:kitchen}
@@ -131,10 +133,10 @@ dialog {width:min(94vw,440px);max-height:86dvh;overflow:auto;color:#684c5d}
 .fetching canvas {animation:dog-run 1.05s ease-in-out both}.fetching .toy-ball{animation:ball-roll 1.05s ease-in-out both}
 @keyframes ball-roll{42%,67%{left:77%;rotate:390deg}100%{left:40%;rotate:690deg}}
 @keyframes dog-run{50%,66%{left:58%}100%{left:14%}}
-.television {padding:9px 17% 9px 5%;background:linear-gradient(145deg,#9d797b,#6b5d6b);box-shadow:inset 0 0 0 3px #bb9a94}
-.television canvas {width:100%;height:100%;object-fit:fill;border:4px solid #4e485a;border-radius:13% / 11%}
-.television i,.television b {position:absolute;right:5%;top:18%;width:20px;aspect-ratio:1;border:2px solid #4c4054;border-radius:50%;background:#dfbe9a;box-shadow:inset -2px 0 #ab8984}
-.television b{top:49%;height:31px;width:18px;border-radius:3px;background:repeating-linear-gradient(#594a60 0 2px,#a98786 3px 5px)}
+.television {padding:9px 17% 9px 5%;background:#343b47;box-shadow:inset 0 0 0 3px #737b85;border-color:#242a37}
+.television canvas {width:100%;height:100%;object-fit:fill;border:4px solid #1e2430;border-radius:9% / 9%}
+.television i,.television b {position:absolute;right:5%;top:18%;width:20px;aspect-ratio:1;border:2px solid #151e2a;border-radius:50%;background:#788793;box-shadow:inset -2px 0 #a9bdc2}
+.television b{top:49%;height:31px;width:18px;border-radius:3px;background:repeating-linear-gradient(#212936 0 2px,#6c7883 3px 5px)}
 .snack-box {
   display:grid;place-items:center;background:#d7e7b4;
 }
@@ -180,9 +182,19 @@ dialog {width:min(94vw,440px);max-height:86dvh;overflow:auto;color:#684c5d}
 .futon :is(i,b,span) {position:absolute;left:30%;width:41%;height:20%;top:60%;border:2px solid #a57783;border-radius:10px;background:#d992a3;box-shadow:inset 0 2px #efb0b4,0 3px #aa8069;transition:all .27s}
 .futon b{top:47%;background:#c8add2}.futon span{top:33%;background:#edb5a8}
 .futon.spread i{left:17%;top:43%;width:67%;height:43%}.futon.spread b{left:20%;top:50%;width:15%;height:23%}.futon.spread span{left:36%;top:47%;width:42%;height:29%}
+.car-view {
+  position:relative;height:clamp(130px,29dvh,226px);overflow:hidden;
+  border:1px solid #597592;border-radius:9px;background:#7db5d5 url("assets/street.webp") center 58% / cover no-repeat;
+}
+.car-view span {
+  position:absolute;left:58%;top:74%;width:60%;height:30%;transform:rotate(20deg);transform-origin:left center;
+  background:linear-gradient(90deg,#fff8c6eb,#ffeaa65c 54%,transparent);filter:blur(3px);
+  opacity:0;transition:opacity .22s;pointer-events:none;
+}
+.car-view.lit span {opacity:1}
 @media(max-height:600px){
   .header{padding-block:6px}.heading h1{font-size:1.53rem}
   .controls{padding-block:5px 7px}.dpad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,24px)}
-  .pin{font-size:.7rem}.player{width:60px}
+  .pin{font-size:.7rem}.player{width:73px}
 }
 @media(max-width:350px){.heading{margin-left:10px}.header{grid-template-columns:31px 1fr 65px}.header .icon-button{width:30px;height:30px}.controls{gap:6px;padding-inline:8px}}

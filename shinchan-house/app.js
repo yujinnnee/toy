@@ -1,6 +1,7 @@
 const el = id => document.getElementById(id);
 const stage=el("stage");
 const scene=el("scene");
+const threshold=el("threshold");
 const activity=el("activity");
 const content=el("activity-content");
 const book=el("book");
@@ -68,7 +69,7 @@ function renderRoom(id,previous) {
   const origin=previous && current.spots.find(spot=>spot.door===previous)?.foot;
   const spawnX=origin?Math.max(10,Math.min(91,origin[0]+(origin[0]>53?-8:8))):49;
   const spawnY=origin?Math.min(94,origin[1]+3):91;
-  walking.place(current.spots,spawnX,spawnY,previous?"up":"down");
+  walking.place(current.spots,spawnX,spawnY,previous?"up":"down",current.floor);
   visited.add(id);
   save();
 }
@@ -80,11 +81,20 @@ async function changeRoom(next) {
   const previous=room;
   try {
     await images[next].decode();
+    const opening=previous==="yard" && next==="entry" && !motion.matches;
+    if(opening){
+      await threshold.decode();
+      threshold.hidden=false;
+      await threshold.animate([{opacity:0},{opacity:1,offset:.35},{opacity:1}],{duration:510}).finished;
+    }
     renderRoom(next,previous);
-    if(!motion.matches)scene.animate([{opacity:.4},{opacity:1}],{duration:250,easing:"ease-out"});
+    if(opening){
+      await threshold.animate([{opacity:1},{opacity:0}],{duration:175,easing:"ease-out"}).finished;
+    }else if(!motion.matches)scene.animate([{opacity:.4},{opacity:1}],{duration:250,easing:"ease-out"});
   } catch {
     el("status").textContent="방을 불러오지 못했어요. 잠시 후 다시 열어 주세요.";
   } finally {
+    threshold.hidden=true;
     transitioning=false;
   }
 }
@@ -130,7 +140,7 @@ function openActivity(spot) {
   content.replaceChildren();
   audio.play("click");
   activity.showModal();
-  const handlers={dog:dogPlay,shoes:shoesView,phone:phoneView,tv:television,snack:snackBox,curry:curryPot,fridge:fridgeNote,toys:toyBasket,futon:futonCloset};
+  const handlers={dog:dogPlay,shoes:shoesView,phone:phoneView,tv:television,snack:snackBox,curry:curryPot,fridge:fridgeNote,toys:toyBasket,futon:futonCloset,car:carView};
   handlers[spot.id]();
 }
 activity.addEventListener("close",()=>{
@@ -305,6 +315,17 @@ function futonCloset() {
     audio.play("paper");
     if(open)discover("futon");
     updateActivity(open?"다다미에 이불을 펴니 낮잠 자고 싶어져요.":"이불을 다시 포개 놓았어요.");
+  };
+}
+function carView() {
+  const button=panel('<div class="car-view" aria-hidden="true"><span></span></div>',"대문 옆에 짱구 아빠의 초록색 차가 서 있어요.","차 불빛 켜 보기");
+  const preview=content.querySelector(".car-view");
+  button.onclick=()=>{
+    const lit=preview.classList.toggle("lit");
+    button.textContent=lit?"차 불빛 끄기":"차 불빛 켜 보기";
+    audio.play("shop");
+    if(lit)discover("car");
+    updateActivity(lit?"앞등이 반짝! 차는 대문 옆에 그대로 있어요.":"불빛을 끄니 차가 다시 조용해졌어요.");
   };
 }
 let dogPaint=-Infinity;
