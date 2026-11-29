@@ -34,7 +34,7 @@ const walking=moveAroundHouse({
     active=spot;
     el("interact").disabled=!spot;
     el("interact").textContent=spot ? (spot.door?spot.label:`${spot.label} 살펴보기`) : "둘러보기";
-    el("status").textContent=spot ? (spot.door?"입구에 도착했어요.":`${spot.label} 앞에 도착했어요.`) : "방향키나 바닥 터치로 걸어요.";
+    el("status").textContent=spot ? (spot.door?"입구에 도착했어요.":`${spot.label} 앞에 도착했어요.`) : "";
   },
   onArrive(spot) {
     if(spot.door)changeRoom(spot.door);
