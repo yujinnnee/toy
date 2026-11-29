@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fae7bd">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../journey/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../journey/audio.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="house.js" defer></script>
+  <script src="app.js" defer></script>
+  <title>짱구네 집 탐방 · TOY STUDIO</title>
+</head>
+<body>
+<main class="frame">
+  <header class="header">
+    <a class="icon-button" href="../index.html" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <div class="heading"><p lang="ja">野原家</p><h1>짱구네 집 탐방</h1></div>
+    <div class="tools">
+      <button type="button" class="icon-button sound" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 9q4 3 0 6m2-9q7 6 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+      <button type="button" id="map" class="icon-button" aria-label="집 지도와 탐방 기록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H6a2 2 0 0 1 0-4h12M5 4a2 2 0 0 0-2 2v12M8 8h7m-7 4h5"/></svg></button>
+    </div>
+  </header>
+  <section class="stage" id="stage" aria-label="짱구네 집 안팎을 걸어 다니는 공간">
+    <img class="scene" id="scene" src="assets/yard.webp" alt="">
+    <span class="room-tab" id="room"></span>
+    <div id="spots"></div>
+    <canvas id="yard-dog" class="yard-dog" width="120" height="100" aria-hidden="true" hidden></canvas>
+    <span id="foot-target" class="foot-target" aria-hidden="true" hidden></span>
+    <canvas id="player" class="player" width="124" height="140" role="img" aria-label="빨간 셔츠와 노란 반바지를 입은 짱구"></canvas>
+  </section>
+  <footer class="controls">
+    <div class="dpad" role="group" aria-label="걷는 방향">
+      <button type="button" class="direction" data-direction="up" aria-label="위로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+      <button type="button" class="direction" data-direction="left" aria-label="왼쪽으로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="direction" data-direction="down" aria-label="아래로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      <button type="button" class="direction" data-direction="right" aria-label="오른쪽으로 걷기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="context">
+      <p id="status" role="status">방향키나 바닥 터치로 걸어요.</p>
+      <button type="button" class="primary" id="interact" disabled>둘러보기</button>
+    </div>
+  </footer>
+</main>
+<dialog id="book" aria-labelledby="book-title">
+  <section class="paper">
+    <header><h2 id="book-title">집 지도와 탐방 기록</h2><form method="dialog"><button class="icon-button" aria-label="닫기" autofocus>×</button></form></header>
+    <ol id="room-map"></ol>
+    <h3>발견한 것 <span id="found"></span></h3>
+    <ul id="findings"></ul>
+    <p class="credits">애니메이션을 바탕으로 새로 그린 팬 탐방이에요.</p>
+  </section>
+</dialog>
+<dialog id="activity" aria-labelledby="activity-title">
+  <section class="paper play-paper">
+    <header><h2 id="activity-title"></h2><form method="dialog"><button class="icon-button" aria-label="닫고 집으로 돌아가기" autofocus>×</button></form></header>
+    <div id="activity-content"></div>
+  </section>
+</dialog>
+</body>
+</html>
