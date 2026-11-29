@@ -55,8 +55,8 @@
 .pin:hover,.pin:focus-visible {background:#edc1ab;color:#6e4a5b}
 .player,.yard-dog {
   position:absolute;z-index:3;left:47%;top:91%;width:clamp(74px,12.1dvh,107px);
-  height:auto;pointer-events:none;transform:translate(-50%,-87%) scale(calc(.86 + var(--depth,0) * .2));
-  transform-origin:50% 88%;filter:drop-shadow(0 1px 1px #795b5460);
+  height:auto;pointer-events:none;transform:translate(-50%,-93%) scale(calc(.86 + var(--depth,0) * .2));
+  transform-origin:50% 93%;filter:drop-shadow(0 1px 1px #795b5460);
 }
 .yard-dog {left:22%;top:87%;transform:translate(-50%,-82%);width:clamp(56px,10.5dvh,87px);z-index:1}
 .foot-target {

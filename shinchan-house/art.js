@@ -30,36 +30,47 @@ function paintHouseVisitor(canvas,face,phase,blink,salute=false) {
   const lift=phase?Math.abs(Math.sin(phase))*2.7:0;
   const kick=Math.sin(phase)*(side?9.5:5.5);
   const ink="#4d3339", hair="#131115", skin="#f7bfa3", shirt="#ef2036";
-  oval(62,123,31,5.5,"#352d552e");
+  oval(62,131,33,5.5,"#352d552e");
   ctx.save();
   if(face==="left"){ctx.translate(124,0);ctx.scale(-1,1);}
   ctx.translate(0,-lift);
 
-  for(const [i,x] of [51,75].entries()){
-    const footX=x+kick*(i?1:-1);
-    line([[x,101],[footX,115]],ink,10);
-    line([[x,101],[footX,115]],skin,7.3);
-    oval(footX+(side?3:0),118.2,8,4.1,"#fff0bf",ink);
+  for(const [i,x] of [48,77].entries()){
+    const stride=kick*(i?1:-1);
+    const footX=x+stride;
+    const kneeX=x+stride*.32;
+    const footY=126-Math.max(0,stride)*.24;
+    const toe=side?4:i*4-2;
+    const leg=[[x,106],[kneeX,116],[footX,footY]];
+    line(leg,ink,10.2);
+    line(leg,skin,7.5);
+    line([[footX,footY-2],[footX,footY]],"#fff9db",7.5);
+    oval(footX+toe,footY+3,9,3.7,"#ffe671",ink);
   }
-  shape("#ffdf60",()=>{
-    ctx.moveTo(42,93);ctx.lineTo(84,93);ctx.lineTo(84,106);ctx.quadraticCurveTo(75,110,64,107);
-    ctx.lineTo(62,104);ctx.lineTo(60,108);ctx.quadraticCurveTo(50,111,40,106);ctx.closePath();
+  shape("#fff08c",()=>{
+    ctx.moveTo(36,94);ctx.quadraticCurveTo(63,90,92,92);ctx.lineTo(92,109);
+    ctx.quadraticCurveTo(86,114,66,112);ctx.lineTo(63,108);ctx.lineTo(59,113);
+    ctx.quadraticCurveTo(49,116,35,112);ctx.quadraticCurveTo(36,103,36,94);
+    ctx.closePath();
   },ink,1.45);
   const swing=kick*.51;
-  const left=salute?[[35,78],[25,66],[17,46],[18,33],[33,29]]:[[41,75],[34+swing,83],[33+swing,92]];
+  const left=salute?[[36,73],[24,64],[17,46],[19,31],[34,29]]:[[34,69],[26+swing,80],[27+swing,91]];
   line(left,ink,salute?10:10.7);
   line(left,skin,salute?8:8.4);
   oval(left.at(-1)[0],left.at(-1)[1],4,4.6,skin,ink);
-  const right=salute?[[88,78],[94,89],[87,98]]:[[85,74],[92-swing,84],[95-swing,92]];
+  const right=salute?[[91,73],[99,86],[90,99]]:[[89,69],[98-swing,80],[100-swing,90]];
   line(right,ink,10.6);line(right,skin,8);
   oval(right[2][0],right[2][1],4.3,4.5,skin,ink);
   shape(shirt,()=>{
-    ctx.moveTo(40,66);ctx.quadraticCurveTo(31,68,26,78);ctx.lineTo(38,88);
-    ctx.lineTo(42,84);ctx.lineTo(39,99);ctx.quadraticCurveTo(61,104,87,100);
-    ctx.lineTo(84,86);ctx.lineTo(90,89);ctx.lineTo(98,80);
-    ctx.quadraticCurveTo(93,69,81,66);ctx.closePath();
+    ctx.moveTo(41,55);ctx.quadraticCurveTo(30,56,21,69);ctx.lineTo(32,82);
+    ctx.lineTo(39,76);ctx.quadraticCurveTo(39,90,35,101);
+    ctx.quadraticCurveTo(47,103,61,100);ctx.quadraticCurveTo(75,96,91,96);
+    ctx.quadraticCurveTo(87,85,86,77);ctx.lineTo(94,82);ctx.lineTo(104,70);
+    ctx.quadraticCurveTo(98,58,83,55);ctx.closePath();
   },ink,1.5);
 
+  ctx.translate(13,5);
+  ctx.scale(.79,.73);
   if(back){
     shape(skin,()=>{
       ctx.moveTo(20,48);ctx.quadraticCurveTo(14,42,10,51);ctx.quadraticCurveTo(4,65,15,70);
