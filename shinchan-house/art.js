@@ -103,34 +103,34 @@ function paintHouseVisitor(canvas,face,phase,blink) {
   },ink,1.55);
 
   shape(hair,()=>{
-    ctx.moveTo(35,17);ctx.bezierCurveTo(32,13,37,11,40,14);
-    ctx.bezierCurveTo(48,12,54,8,59,10);ctx.bezierCurveTo(60,12,57,17,55,20);
-    ctx.bezierCurveTo(49,27,38,25,35,17);
+    ctx.moveTo(27,14);ctx.bezierCurveTo(34,9,41,7,47,10);
+    ctx.bezierCurveTo(53,13,60,20,56,24);ctx.bezierCurveTo(52,28,45,20,40,18);
+    ctx.bezierCurveTo(35,18,29,26,25,22);ctx.quadraticCurveTo(22,19,27,14);
   },null);
   shape(hair,()=>{
-    ctx.moveTo(67,10);ctx.bezierCurveTo(68,8,72,10,74,12);
-    ctx.bezierCurveTo(81,15,87,17,92,16);ctx.bezierCurveTo(96,15,97,22,93,23);
-    ctx.bezierCurveTo(85,28,74,24,70,19);ctx.quadraticCurveTo(66,15,67,10);
+    ctx.moveTo(65,17);ctx.bezierCurveTo(71,11,79,8,84,12);
+    ctx.bezierCurveTo(90,14,100,19,95,24);ctx.bezierCurveTo(91,27,83,21,79,18);
+    ctx.bezierCurveTo(74,18,69,25,64,24);ctx.quadraticCurveTo(59,22,65,17);
   },null);
-  shape(null,()=>{ctx.moveTo(35,26);ctx.quadraticCurveTo(39,24,43,28);},"#826057",.9);
-  shape(null,()=>{ctx.moveTo(74,26);ctx.quadraticCurveTo(79,25,84,29);},"#826057",.9);
+  const leftEye=side?48:40.5;
+  const rightEye=side?81:74.5;
+  shape(null,()=>{
+    ctx.moveTo(leftEye-16,33);ctx.bezierCurveTo(leftEye-11,18,leftEye+9,16,leftEye+14,32);
+    ctx.moveTo(rightEye-14,32);ctx.bezierCurveTo(rightEye-8,16,rightEye+9,18,rightEye+16,35);
+  },ink,1.25);
   if(blink){
-    shape(null,()=>{ctx.moveTo(39,43);ctx.quadraticCurveTo(47,35,54,43);},hair,3.1);
-    shape(null,()=>{ctx.moveTo(66,44);ctx.quadraticCurveTo(75,35,84,44);},hair,3.1);
+    shape(null,()=>{
+      ctx.moveTo(leftEye-10,42);ctx.quadraticCurveTo(leftEye,36,leftEye+10,42);
+      ctx.moveTo(rightEye-10,42);ctx.quadraticCurveTo(rightEye,36,rightEye+10,42);
+    },hair,2.6);
   }else{
-    oval(side?52:47,39.5,10.3,8.35,hair);
-    oval(side?80:76.5,40.2,10.5,8.7,hair);
-    oval(side?54:47.7,39.7,3.6,2.8,"#fffdf6");
-    oval(side?82:76.8,40.4,3.75,2.85,"#fffdf6");
+    oval(leftEye,41.1,13.5,12,hair);
+    oval(rightEye,41.1,12.7,12.2,hair);
+    oval(leftEye+(side?2:1),40.4,4.8,4.35,"#fffdf6");
+    oval(rightEye+(side?2:0),40.4,4.5,4.3,"#fffdf6");
   }
-  const smileX=side?83:60;
-  shape("#a9464d",()=>{
-    ctx.moveTo(smileX-9,66);
-    ctx.quadraticCurveTo(smileX,70,smileX+9,66);
-    ctx.quadraticCurveTo(smileX+6,75,smileX,75);
-    ctx.quadraticCurveTo(smileX-6,75,smileX-9,66);
-    ctx.closePath();
-  },ink,1.4);
+  const mouth=side?77:36;
+  shape(null,()=>{ctx.moveTo(mouth-2.7,77);ctx.quadraticCurveTo(mouth,74.6,mouth+2.5,76);},ink,1.25);
   ctx.restore();
 }
 
