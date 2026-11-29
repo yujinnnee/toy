@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e3e3ef">
+  <meta name="description" content="비 오는 날, 김이 서린 창문에 손끝으로 그림을 그리는 작은 창가.">
+  <title>RAINY WINDOW · TOY STUDIO</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="preload" as="image" href="assets/room.webp">
+  <link rel="preload" as="image" href="assets/japan.webp">
+  <link rel="stylesheet" href="../journey/touch.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="scenes.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a href="../index.html" class="small-button" aria-label="토이 스튜디오로"><canvas data-symbol="home" width="48" height="48" aria-hidden="true"></canvas></a>
+      <div class="title"><p>RAINY WINDOW</p><h1>비 오는 창문</h1></div>
+      <button id="sound" type="button" class="small-button" aria-label="빗소리 켜기" aria-pressed="false"><canvas data-symbol="mute" width="48" height="48" aria-hidden="true"></canvas></button>
+    </header>
+
+    <section id="room" class="room" aria-label="비가 내리는 창가">
+      <div id="aperture" class="aperture">
+        <canvas id="pane" tabindex="0" role="img" aria-label="김이 서린 유리창" aria-describedby="drawing-help">캔버스를 지원하는 브라우저에서 유리창에 그릴 수 있어요.</canvas>
+        <span id="drawing-help" class="sr">손가락이나 마우스로 유리를 닦아요. 키보드에서는 방향키를 누르며 스페이스 키로 닦을 수 있어요.</span>
+        <button type="button" id="sash" class="sash" aria-label="창문 손잡이로 열기" aria-pressed="false"><i aria-hidden="true"></i></button>
+        <button type="button" id="left" class="curtain left" role="slider" aria-label="왼쪽 커튼" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i></button>
+        <button type="button" id="right" class="curtain right" role="slider" aria-label="오른쪽 커튼" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i></button>
+      </div>
+      <img class="frame" src="assets/room.webp" alt="">
+      <div class="room-tone" aria-hidden="true"></div>
+      <canvas id="steam" class="steam" aria-hidden="true"></canvas>
+      <p class="notice" id="notice" aria-hidden="true">손끝으로 유리를 닦아 보세요.</p>
+      <span id="status" class="sr" role="status"></span>
+    </section>
+
+    <footer class="toolbar" role="group" aria-label="창가 설정">
+      <button type="button" id="window" class="tool" aria-label="창문 열기" aria-pressed="false"><canvas data-symbol="window" width="56" height="56" aria-hidden="true"></canvas><span>창문</span></button>
+      <button type="button" id="scenery" class="tool" aria-label="풍경 고르기" aria-haspopup="dialog"><canvas data-symbol="scenery" width="56" height="56" aria-hidden="true"></canvas><span>풍경</span></button>
+      <button type="button" id="weather" class="tool" aria-label="날씨와 시간대" aria-haspopup="dialog"><canvas data-symbol="weather" width="56" height="56" aria-hidden="true"></canvas><span>날씨</span></button>
+      <button type="button" id="lamp" class="tool" aria-label="실내조명 끄기" aria-pressed="true"><canvas data-symbol="lamp" width="56" height="56" aria-hidden="true"></canvas><span>조명</span></button>
+      <button type="button" id="save" class="tool" aria-label="창문 그림을 이미지로 저장"><canvas data-symbol="save" width="56" height="56" aria-hidden="true"></canvas><span>저장</span></button>
+    </footer>
+  </main>
+
+  <dialog id="places" aria-labelledby="places-title">
+    <section class="card">
+      <header><h2 id="places-title">창밖 풍경</h2><form method="dialog"><button class="small-button" type="submit" aria-label="닫기">×</button></form></header>
+      <div id="scene-options" class="tiles"></div>
+    </section>
+  </dialog>
+  <dialog id="mood" aria-labelledby="mood-title">
+    <section class="card">
+      <header><h2 id="mood-title">날씨와 시간대</h2><form method="dialog"><button class="small-button" type="submit" aria-label="닫기">×</button></form></header>
+      <fieldset><legend>비</legend><div id="rain-options" class="choices rain-options"></div></fieldset>
+      <fieldset><legend>시간대</legend><div id="time-options" class="choices"></div></fieldset>
+    </section>
+  </dialog>
+</body>
+</html>
