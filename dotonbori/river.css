@@ -1,0 +1,126 @@
+#people {position:absolute;inset:0;z-index:4;pointer-events:none}
+.canal-glimpse {
+  position:absolute;z-index:1;left:4.1%;top:45%;width:6.2%;height:12%;overflow:hidden;
+  clip-path:polygon(0 40%,31% 15%,57% 6%,100% 16%,100% 73%,75% 89%,37% 79%,0 53%);
+  pointer-events:none;
+}
+.canal-glimpse img {
+  position:absolute;left:-35%;bottom:34%;width:34%;filter:brightness(.81) drop-shadow(0 2px 2px #232943);
+  animation:canal-glide 24s linear infinite;
+}
+@keyframes canal-glide {0%,43%{left:-35%}79%,100%{left:110%}}
+@media(prefers-reduced-motion:reduce){.canal-glimpse img{left:46%}}
+.street-person {
+  position:absolute; transform:translate(-50%,-89%); display:block;
+  width:clamp(45px,7.9dvh,72px);
+  filter:drop-shadow(0 2px 2px #2b243867);
+}
+.street-person canvas {display:block;width:100%;height:auto;pointer-events:none}
+.street-person.contact {padding:0;border:0;background:none;pointer-events:auto;width:clamp(58px,9.4dvh,83px);border-radius:45%}
+.contact-name {
+  position:absolute;top:-1%;left:72%;padding:3px 6px;line-height:1;white-space:nowrap;
+  color:#664254;background:#fff0cb;border:1px solid #8c5269;border-radius:8px;
+  font-size:.65rem;box-shadow:0 2px 5px #332438a6;
+}
+.contact-name::after {
+  content:"";position:absolute;left:1px;bottom:-4px;width:6px;height:6px;rotate:27deg;
+  border-right:1px solid #8c5269;border-bottom:1px solid #8c5269;background:#fff0cb;
+}
+.contact-card {display:grid;grid-template-columns:79px 1fr;align-items:center;gap:11px;padding:4px 0 10px}
+.contact-card canvas {width:79px;height:auto;border-radius:13px;background:radial-gradient(ellipse at 40% 30%,#f8d2b5,#b87899);border:1px solid #e9c9a1}
+.contact-card small {color:var(--gold);font-size:.74rem}
+.contact-card p {margin:6px 0 1px;font-size:.86rem;line-height:1.4}
+.place[data-id=pier] {bottom:25%;z-index:2}
+.place[data-id=pier]>span {background:#583b48;border-color:#ffd39b}
+.place[data-id=pier].near>span {background:#ffe2a4;color:#573c54}
+.pier-link {margin-top:8px;font-size:.81rem}
+.dock-window {
+  width:100%;height:clamp(140px,31dvh,244px);position:relative;display:block;overflow:hidden;
+  border:2px solid #c69a83;border-radius:11px;
+  background:#232441 url("assets/river.webp") 64% 72% / auto 158% no-repeat;
+  box-shadow:inset 0 0 16px #251d43a1;
+}
+.dock-window::after {
+  content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(transparent,#27233b91);
+  pointer-events:none;
+}
+.dock-window img {
+  position:absolute;z-index:1;bottom:12%;left:19%;width:48%;height:auto;pointer-events:none;
+  filter:drop-shadow(0 5px 5px #412b465d);
+  animation:dock-drift 6.4s ease-in-out infinite alternate;
+}
+@keyframes dock-drift {from{transform:translate(-3%,-1%) rotate(-1deg)}to{transform:translate(7%,3%) rotate(1deg)}}
+.dock-window span {
+  position:absolute;z-index:2;right:8px;bottom:8px;display:block;padding:5px 10px;
+  border:1px solid #ffdfa0;border-radius:7px;background:#6d4359;color:#fff1d0;font-size:.9rem;
+}
+.dock-window:hover span {background:#9a5c69}
+.dock-source {color:#efbd99;font-size:.69rem;text-underline-offset:3px}
+.bridge-view {position:relative;overflow:hidden;background-image:url("assets/river.webp");background-position:34% 65%;background-size:auto 141%}
+.bridge-view img {position:absolute;z-index:1;pointer-events:none;bottom:4%;width:40%;left:-40%;animation:along-bridge 15s linear infinite}
+@keyframes along-bridge {to{left:105%}}
+.bridge-links {display:flex;gap:7px}.bridge-links button{font-size:.8rem}
+.river-stage {
+  position:absolute;inset:0;z-index:4;overflow:hidden;isolation:isolate;background:#172346;
+}
+.river-panorama {position:absolute;inset:0 auto auto 0;height:100%;max-width:none;object-fit:fill;pointer-events:none}
+.river-stage::after {
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(#11152a69,transparent 23% 75%,#0d143868);
+}
+.river-water {position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.river-vessel,.river-passing {
+  position:absolute;z-index:2;top:78%;left:50%;width:clamp(156px,61%,278px);height:auto;
+  max-width:none;transform:translate(-50%,-50%) scaleX(var(--heading,1));pointer-events:none;
+  filter:drop-shadow(0 6px 4px #141e40a4);animation:sea-rock 2.8s ease-in-out infinite;
+}
+.river-vessel[data-direction=west] {--heading:-1}
+.river-vessel img {width:100%;height:auto}
+.river-vessel canvas {position:absolute;inset:auto 0 0;width:100%;height:auto}
+.river-passing {z-index:1;top:71%;width:clamp(68px,28%,125px);opacity:.85;--heading:-1;filter:hue-rotate(21deg) brightness(.87) drop-shadow(0 4px 3px #0d1a42)}
+@keyframes sea-rock {50%{translate:0 3px;rotate:1deg}}
+.river-shadow {
+  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background:linear-gradient(#0a1027 0 8%,#1b173a20 53%,transparent 66%),linear-gradient(103deg,#0d122c87,transparent 42% 61%,#101630aa);
+}
+.ship-deck {
+  display:none;position:absolute;z-index:3;inset:auto -5% 4% -5%;height:21%;pointer-events:none;
+  background:linear-gradient(transparent 0 57%,#db9e4d 58%,#b47044 61%,#73505a 63% 65%,#2e3454 66%);
+  border-radius:46% 46% 0 0;filter:drop-shadow(0 -1px 1px #282942b8);animation:sea-rock 2.8s ease-in-out infinite;
+}
+.ship-deck::before,.ship-deck::after {
+  content:"";position:absolute;inset:28% 6% auto;height:9px;border:1px solid #755568;border-radius:8px;
+  background:linear-gradient(#fff1c5,#c09889);transform:rotate(-3deg);
+}
+.ship-deck::after {inset:39% 6% auto;transform:rotate(-2deg);height:6px}
+.ship-deck i,.ship-deck b {
+  position:absolute;left:18%;top:24%;width:7px;height:47%;border:1px solid #896070;border-radius:4px;
+  background:linear-gradient(90deg,#ffe3b1,#af7d79);transform:rotate(5deg);
+}
+.ship-deck b {left:auto;right:21%;top:20%;transform:rotate(-6deg)}
+.ship-deck span {
+  position:absolute;left:45%;top:19%;width:36px;aspect-ratio:1;border-radius:50%;border:8px dashed #ffe0a8;
+  outline:1px solid #94545e;background:#783d54;box-shadow:0 3px #452c48a0;
+}
+.river-stage.aboard .ship-deck {display:block}
+.river-stage.aboard .river-vessel {visibility:hidden}
+.river-stage.paused .river-vessel,.river-stage.arrived .river-vessel {animation-play-state:paused}
+.river-controls {
+  position:absolute;z-index:4;inset:auto 0 0;display:grid;gap:6px;padding:28px 12px max(9px,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#15162adf 29%,#19162eef);pointer-events:none;
+}
+.river-sign {padding:4px 9px 3px;border:1px solid #dca99386;border-radius:11px;background:#251f3890}
+.river-sign>span {color:#ffc88d;font:bold .61rem "Yu Mincho",serif;letter-spacing:.15em}
+.river-sign p {margin:3px 0;color:#ffeecc;line-height:1;font:bold clamp(1rem,4.9vw,1.4rem) "Yu Mincho",serif}
+.river-sign small {display:block;font-size:clamp(.7rem,3vw,.84rem);color:#f6d6c9;line-height:1.18;min-height:1.1em}
+.river-sign progress {width:100%;height:7px;accent-color:#f6bc83;display:block;margin-top:4px}
+.river-actions {display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:5px;pointer-events:auto}
+.river-actions .action {padding:4px;font-size:clamp(.68rem,3vw,.87rem);background:#693c59;border-radius:8px;min-height:36px}
+.river-actions button[aria-pressed=true] {background:#a15c66}
+.river-actions #river-leave {background:#9a5368}
+.river-stage.arrived .river-actions {grid-template-columns:1fr 1.35fr}
+@media(max-height:620px){
+  .river-controls{padding-top:19px;gap:4px}
+  .river-vessel{top:75%;width:52%}.river-passing{top:69%}
+  .street-person{width:47px}.street-person.contact{width:59px}
+}

@@ -1,6 +1,5 @@
 window.createDotonboriWalk = ({ view, street, landmarks, sound, enter, blocked }) => {
   const avatar = document.getElementById("traveler");
-  const ctx = avatar.getContext("2d");
   const action = document.getElementById("interact");
   const hint = document.getElementById("walk-status");
   const location = document.getElementById("location");
@@ -26,73 +25,13 @@ window.createDotonboriWalk = ({ view, street, landmarks, sound, enter, blocked }
   const nearDistance = () => Math.min(66, view.clientWidth * .155);
   const checkNear = () => landmarks.find(place => Math.abs(xFor(place)-player.x) < nearDistance() && Math.abs(player.y-height()*lane.door) < height()*.055);
 
-  function shape(color,stroke,trace,lineWidth=2.4) {
-    ctx.beginPath();
-    trace();
-    if (color) { ctx.fillStyle=color; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle=stroke; ctx.lineWidth=lineWidth; ctx.stroke(); }
-  }
-  const ellipse = (x,y,a,b,c,s) => shape(c,s,()=>ctx.ellipse(x,y,a,b,0,0,Math.PI*2));
-  const line = (points,color,weight) => shape(null,color,()=>{
-    ctx.moveTo(...points[0]); points.slice(1).forEach(point=>ctx.lineTo(...point));
-  },weight);
-
-  function draw(moving) {
+  function draw(moving, now=performance.now()) {
     const phase = moving && !motion.matches ? player.distance / 8 : 0;
-    const refreshKey = `${player.face}/${moving ? Math.floor(phase*6) : "idle"}`;
-    if (refreshKey === paintKey) return;
-    paintKey = refreshKey;
-    const back = player.face==="up", side = ["left","right"].includes(player.face);
-    const outline = "#352c43", skin="#ffceb3";
-    const kick = Math.sin(phase) * (side?8:5) * Number(moving && !motion.matches);
-    ctx.clearRect(0,0,112,130);
-    ctx.lineCap="round";ctx.lineJoin="round";
-    ellipse(56,115,29,7,"#2218386e");
-    ctx.save();
-    if(player.face==="left"){ctx.translate(112,0);ctx.scale(-1,1);}
-    ctx.translate(0,moving && !motion.matches ? -Math.abs(Math.sin(phase))*2.8 : 0);
-    const legs=side?[[48,89],[63,87]]:[[47,88],[64,88]];
-    legs.forEach(([x,y],index)=>{
-      const shift=kick*(index ? 1 : -1);
-      line([[x,y],[x+shift*.6,104],[x+shift,108]],outline,12);
-      line([[x,y],[x+shift*.6,103]],index?"#657b8b":"#526677",7.8);
-      ellipse(x+shift+(side?3:0),109,side?9:7,4.7,"#fff1ce",outline);
-    });
-    const reach = kick*.66;
-    line([[37,66],[31+(side?reach:0),80],[31+(side?reach:0),85]],outline,12);
-    line([[37,66],[31+(side?reach:0),80]],"#df7882",8.1);
-    ellipse(31+(side?reach:0),85,4.6,5.1,skin,outline);
-    shape(back?"#dc7883":"#f8959a",outline,()=>{
-      ctx.moveTo(46,56);ctx.quadraticCurveTo(33,59,34,81);ctx.quadraticCurveTo(36,91,52,92);
-      ctx.quadraticCurveTo(75,94,76,83);ctx.quadraticCurveTo(79,59,64,56);ctx.closePath();
-    });
-    line([[43,65],[53,69],[65,64]],"#ffe1bb",5);
-    if(!back) line([[48,65],[59,79],[66,86]],"#76524b",2.6);
-    shape("#8fc4af",outline,()=>{
-      const x=back?45:side?38:62;
-      ctx.roundRect(x,back?68:77,back?21:15,back?18:12,4);
-    },1.8);
-    if(back){line([[49,74],[60,74]],"#e7f7d6",2);}
-    line([[71,67],[77+(side?-reach:0),80],[77+(side?-reach:0),85]],outline,12);
-    line([[71,67],[77+(side?-reach:0),80]],"#f09a9f",8.2);
-    ellipse(77+(side?-reach:0),85,4.6,5.1,skin,outline);
-    ellipse(56,39,23,22,"#705168",outline);
-    if(!back){
-      ellipse(side?64:56,43,side?17:20,16,skin,outline);
-      ellipse(side?72:48,42,2,3.1,outline);
-      if(!side)ellipse(64,42,2,3.1,outline);
-      ellipse(side?75:43,48,3.1,1.7,"#f5969b");
-      if(!side)ellipse(69,48,3.1,1.7,"#f5969b");
-      shape(null,"#9a5961",()=>ctx.arc(side?75:56,47,3.1,.16,Math.PI-.16),1.7);
-      if(side)ellipse(55,44,5,5.6,skin,outline);
-    }
-    shape("#fff0c7",outline,()=>{
-      ctx.moveTo(26,30);ctx.quadraticCurveTo(29,23,36,25);ctx.bezierCurveTo(36,-2,78,0,77,25);
-      ctx.quadraticCurveTo(91,24,89,31);ctx.quadraticCurveTo(85,39,56,35);ctx.quadraticCurveTo(26,39,26,30);
-    });
-    line([[39,23],[55,27],[74,23]],"#d78288",4);
-    shape(null,"#fff9e4",()=>{ctx.moveTo(45,13);ctx.quadraticCurveTo(50,8,59,8);},2.5);
-    ctx.restore();
+    const blink = !moving && !motion.matches && now % 5400 > 5220;
+    const key = `${player.face}/${moving ? Math.floor(phase*8) : "idle"}/${blink}`;
+    if (key === paintKey) return;
+    paintKey = key;
+    paintDotonboriPerson(avatar,travelerStyle,{face:player.face,phase,moving:moving&&!motion.matches,blink});
   }
 
   function update() {
@@ -101,6 +40,7 @@ window.createDotonboriWalk = ({ view, street, landmarks, sound, enter, blocked }
     view.scrollLeft=wanted;
     avatar.style.left=player.x+"px";
     avatar.style.top=player.y+"px";
+    avatar.style.zIndex=String(Math.round(player.y/height()*1000));
     route.style.setProperty("--position",`${100*player.x/width()}%`);
     nearby=checkNear();
     if (!running) return;
@@ -140,7 +80,7 @@ window.createDotonboriWalk = ({ view, street, landmarks, sound, enter, blocked }
   }
   function approach(place, opener) {
     if (nearby === place && !target) { enter(place,opener); return; }
-    goTo(xFor(place),height()*lane.door,place,opener);
+    goTo(xFor(place),height()*(place.foot??lane.door),place,opener);
   }
   function move() {
     const directions = new Set([...heldKeys].map(key=>keys[key]));
@@ -179,7 +119,7 @@ window.createDotonboriWalk = ({ view, street, landmarks, sound, enter, blocked }
         update();
         if (arrived.place) enter(arrived.place,arrived.opener);
       } else if(moving || directed || target) update();
-      draw(moving);
+      draw(moving,now);
     }
     requestAnimationFrame(step);
   }
@@ -274,7 +214,7 @@ window.createDotonboriWalk = ({ view, street, landmarks, sound, enter, blocked }
     pause(){stop();running=false;},
     resume(percent){
       running=true;
-      if (percent!==undefined) {player.x=width()*percent;player.y=height()*.821;}
+      if (percent!==undefined) {player.x=width()*percent;player.y=height()*.81;}
       update();
       draw(false);
     },

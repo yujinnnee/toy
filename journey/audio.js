@@ -47,6 +47,7 @@ window.journeyAudio = (toggle, ambience) => {
     if (!enabled || !scene) return;
     const train = scene === "train";
     const rain = scene === "rain";
+    const water = scene === "water" || scene === "boat";
     const source = ctx.createBufferSource();
     const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -54,11 +55,12 @@ window.journeyAudio = (toggle, ambience) => {
     for (let i = 0; i < data.length; i++) {
       const noise = Math.random() * 2 - 1;
       sample = (sample + noise * .05) / 1.05;
-      data[i] = rain ? sample * .45 + noise * .16 : sample;
+      const wave = .7 + Math.sin(i / data.length * Math.PI * 4) * .22;
+      data[i] = rain ? sample * .45 + noise * .16 : water ? (sample * .77 + noise * .065) * wave : sample;
     }
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = train ? 245 : rain ? 2850 : 730;
+    filter.frequency.value = train ? 245 : rain ? 2850 : water ? 960 : 730;
     const volume = ctx.createGain();
     volume.gain.value = train ? .37 : rain ? .32 : .22;
     source.buffer = buffer;
@@ -72,6 +74,10 @@ window.journeyAudio = (toggle, ambience) => {
         tone(80,.09,.044,"triangle",.13,41);
       } else if (rain) {
         tone(690 + Math.random() * 530,.095,.023,"sine",0,440);
+      } else if (scene === "boat") {
+        tone(98,.62,.035,"triangle",0,74);
+      } else if (water) {
+        tone(245 + Math.random() * 115,.18,.014,"sine",0,145);
       } else {
         tone(120 + Math.random() * 100,.45,.018,"triangle",0,110);
       }

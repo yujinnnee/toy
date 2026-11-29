@@ -8,9 +8,12 @@
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../journey/base.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="river.css">
 <script src="../journey/audio.js" defer></script>
 <script src="../journey/food.js" defer></script>
 <script src="assets/postcard-art.js" defer></script>
+<script src="people.js" defer></script>
+<script src="river.js" defer></script>
 <script src="walk.js" defer></script>
 <script src="app.js" defer></script>
 </head>
@@ -24,19 +27,42 @@
   <div id="view" class="viewport" aria-label="여행자가 직접 걸어 다니는 도톤보리 거리">
     <div id="street" class="street">
       <img id="background" class="background" src="assets/walk.webp" alt="">
-      <img class="background canal-backdrop" src="assets/street.webp" alt="">
+      <div class="canal-glimpse" aria-hidden="true"><img src="assets/vessel.webp" alt=""></div>
       <div class="neon" aria-hidden="true"></div>
       <div class="crab-motion" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wheel-motion" aria-hidden="true"></div>
       <div class="steam street-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="river-light" aria-hidden="true"></div>
-      <div class="pedestrians" aria-hidden="true"></div>
       <div id="places"></div>
       <span id="destination" class="destination" aria-hidden="true" hidden></span>
-      <canvas id="traveler" class="traveler" width="112" height="130" role="img" aria-label="밀짚모자와 분홍색 옷을 입은 여행자"></canvas>
-      <div class="boat" id="boat" aria-hidden="true"><span class="boat-art"><i></i><i></i><i></i><i></i></span><span lang="ja">遊覧船</span></div>
+      <div id="people">
+        <canvas id="traveler" class="traveler" width="112" height="130" role="img" aria-label="밀짚모자와 분홍색 옷을 입은 여행자"></canvas>
+      </div>
     </div>
   </div>
+  <section id="river-stage" class="river-stage" aria-label="톤보리 리버크루즈" hidden>
+    <img id="river-panorama" class="river-panorama" src="assets/river.webp" alt="">
+    <canvas id="river-water" class="river-water" aria-hidden="true"></canvas>
+    <img id="river-passing" class="river-passing" src="assets/vessel.webp" alt="">
+    <div id="river-vessel" class="river-vessel">
+      <img src="assets/vessel.webp" alt="여행자들이 앉아 있는 노란 개방형 유람선">
+      <canvas id="river-passengers" width="720" height="204" aria-hidden="true"></canvas>
+    </div>
+    <div class="ship-deck" aria-hidden="true"><i></i><span></span><b></b></div>
+    <div id="river-shadow" class="river-shadow" aria-hidden="true"></div>
+    <div class="river-controls">
+      <div class="river-sign">
+        <span lang="ja">とんぼりリバークルーズ</span>
+        <p id="river-location" lang="ja">太左衛門橋船着場</p>
+        <small id="river-description" role="status"></small>
+        <progress id="river-progress" value="0" max="8" aria-label="유람선 왕복 경로 진행"></progress>
+      </div>
+      <div class="river-actions">
+        <button id="river-view" class="action" type="button" aria-pressed="false">선상 시점</button>
+        <button id="river-pause" class="action" type="button" aria-pressed="false">잠시 멈추기</button>
+        <button id="river-leave" class="action" type="button">선착장으로 돌아가기</button>
+      </div>
+    </div>
+  </section>
   <footer class="walk-controls">
     <div class="walk-location"><span id="location" lang="ja">戎橋</span><p id="walk-status">방향키 또는 돌길 터치·드래그</p></div>
     <div class="navigation">

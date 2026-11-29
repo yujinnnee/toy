@@ -12,8 +12,12 @@ const journal = {
   visited: Array.isArray(prior.visited) ? prior.visited : [],
   souvenirs: Array.isArray(prior.souvenirs) ? prior.souvenirs : [],
   basket: Array.isArray(prior.basket) ? prior.basket : [],
-  postcards: Number.isInteger(prior.postcards) ? prior.postcards : 0
+  postcards: Number.isInteger(prior.postcards) ? prior.postcards : 0,
+  contacts: Array.isArray(prior.contacts) ? prior.contacts : [],
+  riverStamps: Array.isArray(prior.riverStamps) ? prior.riverStamps : [],
+  cruises: Number.isSafeInteger(prior.cruises) && prior.cruises > 0 ? prior.cruises : 0
 };
+const pier = { id:"pier", jp:"太左衛門橋船着場", ko:"다자에몬바시 선착장", x:88.15, w:5.5, h:18, pin:"#ffd992", sound:"boat" };
 const landmarks = [
   { id:"bridge", jp:"戎橋", ko:"에비스바시", x:6.3, w:10, pin:"#c3ccff", sound:"boat" },
   { id:"glico", jp:"グリコサイン", ko:"글리코상", x:15.3, y:32.5, w:9.8, h:53, pin:"#7fbbff", sound:"photo" },
@@ -22,6 +26,7 @@ const landmarks = [
   { id:"ramen", jp:"ラーメン", ko:"라멘 가게", x:56.2, w:12, h:33, pin:"#ffde90", sound:"ramen" },
   { id:"gacha", jp:"ガチャガチャ", ko:"가챠샵", x:68.4, w:11, h:44, pin:"#fc9bf0", sound:"gacha" },
   { id:"donki", jp:"ドン・キホーテ", ko:"돈키호테", x:81.4, w:13, h:56, pin:"#f7d05e", sound:"shop" },
+  pier,
   { id:"mart", jp:"コンビニ", ko:"편의점", x:95.4, y:54, w:7.5, h:22, pin:"#9de7b8", sound:"shop" }
 ];
 const river = { id:"river", jp:"道頓堀川", ko:"도톤보리 강", sound:"boat" };
@@ -41,11 +46,8 @@ const products = [
   { label:"딸기 쇼트케이크", img:"sweets-2" }
 ];
 
-let ride = null;
 let dialogAction = null;
 let returnFocus = null;
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const maxScroll = () => Math.max(0, street.clientWidth - view.clientWidth);
 let walk;
 landmarks.forEach(place => {
   const button = document.createElement("button");
@@ -60,19 +62,11 @@ landmarks.forEach(place => {
   byId("places").append(button);
 });
 
-const coat = ["#b1696b","#416981","#d8b896","#987f99","#ac8942","#55775f","#b08b79"];
 const wheel = document.querySelector(".wheel-motion");
 for (let i = 0; i < 12; i++) {
   const light = document.createElement("i");
   light.style.setProperty("--delay", `-${i * 38 / 12}s`);
   wheel.append(light);
-}
-for(let i=0;i<20;i++) {
-  const walker=document.createElement("span");
-  walker.className="walker";
-  walker.style.cssText = `--start:${(i * 19) % 99}%;--face:${i % 2 ? -1 : 1};--stride:${(i % 2 ? -1 : 1) * (480+i*10)}%;--speed:${9+i%6}s;--wait:-${i%9}s;--coat:${coat[i%coat.length]}`;
-  walker.innerHTML="<i></i><i></i>";
-  document.querySelector(".pedestrians").append(walker);
 }
 function visit(place) {
   if (!journal.visited.includes(place.id)) {
@@ -97,26 +91,55 @@ dialog.addEventListener("click", event => {
   if(event.target === dialog) dialog.close();
 });
 function openPlace(place,opener) {
-  if (ride) return;
+  if (cruise.active) return;
+  if (place.role) {
+    showContact(place,opener);
+    return;
+  }
   visit(place);
   audio.play(place.sound);
   showDialog(place.jp, place.pin, opener);
-  const handlers = { bridge:bridgeView, glico:photoView, crab:crabView, tako:takoView, ramen:ramenView, gacha:gachaView, donki:()=>marketView([0,1,2]), mart:()=>marketView([3,4,5]) };
+  const handlers = { bridge:bridgeView, glico:photoView, crab:crabView, tako:takoView, ramen:ramenView, gacha:gachaView, donki:donkiView, pier:pierView, mart:()=>marketView([3,4,5]) };
   handlers[place.id]();
 }
 function status(text) {
   byId("activity-status").textContent = text;
 }
 function bridgeView() {
-  activity.innerHTML = '<div class="viewfinder bridge-view"><button class="dock-boat" id="bridge-cruise" type="button"><span class="boat-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>유람선 타기</span></button></div><p class="activity-copy">에비스바시 난간에서 강 위로 번지는 불빛을 바라봅니다.</p><button class="action" id="bridge-photo" type="button">글리코상 쪽으로 걷기</button>';
-  byId("bridge-photo").onclick = () => {
-    dialog.close();
-    walk.approach(landmarks[1], byId("interact"));
-  };
-  byId("bridge-cruise").onclick = () => {
+  activity.innerHTML = '<div class="viewfinder bridge-view" aria-hidden="true"><img src="assets/vessel.webp" alt=""></div><p class="activity-copy">난간 너머로 노란 유람선이 지나가요. 배는 관람차 옆 선착장에서 탈 수 있어요.</p><div class="bridge-links"><button class="action" id="bridge-photo" type="button">글리코상으로 걷기</button><button class="action" id="bridge-cruise" type="button">선착장으로 걷기</button></div>';
+  byId("bridge-photo").onclick = () => goToPlace("glico");
+  byId("bridge-cruise").onclick = () => goToPlace("pier");
+}
+function goToPlace(id) {
+  dialog.close();
+  walk.approach(landmarks.find(place=>place.id===id), byId("interact"));
+}
+function pierView() {
+  activity.innerHTML = '<button class="dock-window" id="board-cruise" type="button"><img src="assets/vessel.webp" alt=""><span>노란 유람선 타기</span></button><p class="activity-copy">다자에몬바시에서 닛폰바시와 미나토마치 쪽을 돌아 이곳으로 돌아옵니다.</p><a class="dock-source" href="https://www.ipponmatsu.co.jp/cruise/tombori.html" target="_blank" rel="noopener noreferrer">실제 톤보리 리버크루즈 운항 안내</a>';
+  byId("board-cruise").onclick = () => {
     dialog.close();
     startRide();
   };
+}
+function showContact(person,opener) {
+  if(!journal.contacts.includes(person.id)){
+    journal.contacts.push(person.id);
+    save.write(journal);
+  }
+  audio.play("click");
+  showDialog(person.jp, "#ffd19f", opener);
+  activity.innerHTML = `<div class="contact-card"><canvas width="112" height="130" aria-hidden="true"></canvas><div><small>${person.ko} · ${person.role}</small><p>${person.words}</p></div></div><button type="button" class="action" id="contact-go">${person.action}</button>`;
+  paintDotonboriPerson(activity.querySelector("canvas"),person.style,{pose:person.pose});
+  byId("contact-go").onclick=()=>goToPlace(person.destination);
+}
+function donkiView() {
+  marketView([0,1,2]);
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="action pier-link";
+  button.textContent="관람차 옆 선착장으로 걷기";
+  button.onclick=()=>goToPlace("pier");
+  activity.append(button);
 }
 function crabView() {
   activity.innerHTML = '<div class="viewfinder crab-view" aria-hidden="true"></div><p class="activity-copy">가게 위에서 커다란 게가 다리를 까딱거려요.</p>';
@@ -218,6 +241,9 @@ function drawPostcard(canvas, captured) {
   ellipse(0,-3,26,29,"#4b3445");ellipse(0,0,23,24,"#f2b596");ellipse(-2,-19,24,12,"#382a43");ellipse(-16,-13,9,13,"#382a43");
   ellipse(-8,1,2.5,3.5,"#493542");ellipse(9,1,2.5,3.5,"#493542");ellipse(-11,7,4,2,"#e28381");ellipse(13,7,4,2,"#e28381");
   ctx.beginPath();ctx.arc(1,7,7,.15,Math.PI-.15);ctx.strokeStyle="#8d4e55";ctx.lineWidth=2;ctx.stroke();
+  ellipse(0,-23,33,6,"#49344b");ellipse(0,-24,31,5,"#ffdfab");
+  ellipse(0,-32,22,12,"#4e3748");ellipse(0,-33,20,11,"#ffebbb");
+  line("#d68289",3.5,[[-19,-29],[0,-25],[18,-29]]);
   ctx.restore();
 }
 function photoView() {
@@ -300,60 +326,38 @@ function marketView(indices) {
   });
 }
 
-function finishRide() {
-  if (!ride) return;
-  cancelAnimationFrame(ride.request);
-  const completed = ride.completed;
-  ride=null;
-  street.classList.remove("riding");
-  view.classList.remove("on-boat");
-  document.querySelector(".walk-controls").classList.remove("cruise-controls");
-  byId("end-ride").hidden=true;
-  audio.setScene("street");
-  walk.resume(completed ? .814 : undefined);
-  byId("interact").focus({preventScroll:true});
-}
+const controls = document.querySelector(".walk-controls");
+const cruise = createDotonboriRiver({
+  sound:audio,
+  onWaypoint(key){
+    if(!journal.riverStamps.includes(key)){
+      journal.riverStamps.push(key);
+      save.write(journal);
+    }
+  },
+  onLeave(completed){
+    if(completed){
+      journal.cruises++;
+      save.write(journal);
+    }
+    view.hidden=false;
+    controls.hidden=false;
+    audio.setScene("street");
+    walk.resume(pier.x/100);
+    byId("interact").focus({preventScroll:true});
+  }
+});
 function startRide() {
-  if (ride || dialog.open) return;
+  if (cruise.active || dialog.open) return;
   visit(river);
   walk.pause();
+  view.hidden=true;
+  controls.hidden=true;
   audio.play("boat");
   audio.setScene("boat");
-  const boat=byId("boat");
-  const origin=walk.camera;
-  const target=maxScroll();
-  const start=performance.now();
-  const tripLength=reducedMotion.matches?2500:Math.max(5200, Math.min(13500,Math.abs(target-origin)*7));
-  const offset=Math.min(170,view.clientWidth*.33);
-  ride={request:0,completed:false};
-  street.style.setProperty("--boat-x",`${origin+offset}px`);
-  street.classList.add("riding");
-  view.classList.add("on-boat");
-  document.querySelector(".walk-controls").classList.add("cruise-controls");
-  byId("location").textContent=river.jp;
-  byId("walk-status").textContent="유람선에서 야경을 보고 있어요";
-  byId("end-ride").hidden=false;
-  byId("end-ride").focus({preventScroll:true});
-  function progress(now) {
-    if (!ride) return;
-    const t=Math.min(1,(now-start)/tripLength);
-    if(!reducedMotion.matches || t===1) view.scrollLeft=origin+(target-origin)*t;
-    const boatX=Math.max(0,Math.min(street.clientWidth-boat.offsetWidth,view.scrollLeft+offset));
-    street.style.setProperty("--boat-x",`${boatX}px`);
-    if (t<1) ride.request=requestAnimationFrame(progress);
-    else {ride.completed=true;finishRide();}
-  }
-  ride.request=requestAnimationFrame(progress);
+  cruise.begin();
 }
-const endRide=document.createElement("button");
-endRide.type="button";
-endRide.id="end-ride";
-endRide.className="action ride-end";
-endRide.textContent="유람선에서 내리기";
-endRide.hidden=true;
-endRide.onclick=finishRide;
-document.querySelector(".walk-controls").prepend(endRide);
-document.addEventListener("keydown",event=>{if(ride && event.key==="Escape") finishRide();});
+
 function listGroup(title,entries,empty) {
   return `<section class="journal-group"><h3>${title}</h3>${entries.length?`<ul class="chips">${entries.map(label=>`<li>${label}</li>`).join("")}</ul>`:`<p>${empty}</p>`}</section>`;
 }
@@ -364,7 +368,14 @@ byId("journal").onclick=()=>{
     listGroup("들른 장소",[...landmarks,river].filter(place=>journal.visited.includes(place.id)).map(place=>place.ko),"거리에서 장소를 눌러 들러 보세요."),
     listGroup("기념품",souvenirs.filter(item=>journal.souvenirs.includes(item.label)).map(item=>item.label),"아직 뽑은 기념품이 없어요."),
     listGroup("쇼핑 바구니",products.filter(item=>journal.basket.includes(item.label)).map(item=>item.label),"바구니가 비어 있어요."),
-    listGroup("여행 엽서",journal.postcards ? [`저장한 엽서 ${journal.postcards}장`] : [],"글리코상 앞에서 엽서를 만들 수 있어요.")
+    listGroup("여행 엽서",journal.postcards ? [`저장한 엽서 ${journal.postcards}장`] : [],"글리코상 앞에서 엽서를 만들 수 있어요."),
+    listGroup("거리에서 만난 사람",dotonboriPeople.filter(person=>journal.contacts.includes(person.id)).map(person=>person.ko),"여행자와 안내원에게 말을 걸어 보세요."),
+    listGroup(journal.cruises ? `리버크루즈 · 왕복 ${journal.cruises}회` : "리버크루즈",Object.entries(dotonboriStops).filter(([key])=>journal.riverStamps.includes(key)).map(([,place])=>place.ko),"다자에몬바시 선착장에서 유람선을 탈 수 있어요.")
   ].join("");
 };
-walk=createDotonboriWalk({view,street,landmarks,sound:audio,enter:openPlace,blocked:()=>dialog.open || Boolean(ride)});
+walk=createDotonboriWalk({view,street,landmarks,sound:audio,enter:openPlace,blocked:()=>dialog.open || cruise.active});
+populateDotonboriStreet({
+  world:street,view,container:byId("people"),
+  talk:(person,actor)=>walk.approach(person,actor),
+  canInteract:()=>!dialog.open&&!cruise.active
+});
