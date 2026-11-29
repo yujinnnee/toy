@@ -1,0 +1,66 @@
+:root {
+  --edge:#d7e2d9; --fallback:#b4c9be;
+  --ink:#435f5d; --paper:#fff3dc; --line:#66827a; --trim:#cbdcc2; --shadow:#315b555e;
+  --accent:#608c79; --button-text:#fff7df;
+}
+.frame {background-image:url("assets/scene.webp");background-position:50% 46%}
+.frame::before {
+  content:"";position:absolute;z-index:-1;inset:8% 0 24%;pointer-events:none;
+  background:repeating-linear-gradient(104deg,transparent 0 18px,#f9ffeb30 19px,transparent 20px 34px);
+  mask-image:linear-gradient(transparent,#000 36%,#000 69%,transparent);
+  animation:rain 1.1s linear infinite;
+}
+@keyframes rain{to{background-position:34px 55px}}
+.counter {
+  min-height:clamp(126px,23dvh,204px);
+  position:relative; display:grid; place-items:center; padding:8px;
+  border:1px solid #8a9f90; border-radius:10px; overflow:hidden;
+  background:repeating-linear-gradient(2deg,#617d6f13 0 1px,transparent 1px 10px),linear-gradient(#8ca9a0,#c3c2ab);
+}
+.letter {
+  position:relative; z-index:1; display:grid; align-content:center; padding:12px 12px 8px; aspect-ratio:1.82;
+  width:min(88%,265px); border:1px solid #b38681; border-radius:4px; touch-action:none; user-select:none;
+  background:linear-gradient(#fff0db,#fff9e8); color:#5e4a5f; transform:rotate(-4deg);
+  box-shadow:2px 5px 6px #41405b38,inset 0 0 0 5px #fff9e7;
+}
+.letter::before {
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:repeating-linear-gradient(137deg,#a66578 0 8px,#fff4df 8px 16px,#7ca299 16px 24px,#fff4df 24px 32px);
+}
+.letter[data-sort="true"] {cursor:grab}
+.letter.dragging {z-index:4;cursor:grabbing;transform:translate(var(--x),var(--y)) rotate(1deg)}
+.counter:has(.dragging){overflow:visible;z-index:4}
+.postal-mark {position:absolute;left:8%;top:7%;font:bold .83rem serif;color:#a85c73}
+.stamp-slot {
+  position:absolute;right:8%;top:10%;width:30px;height:34px;display:grid;place-items:center;
+  border:1px dashed #b68a89;color:#8d6572;font-size:.62rem;
+}
+.address {display:grid;gap:3px;width:82%;padding-left:10px;line-height:1.04}
+.address small {color:#985d6f;letter-spacing:.14em}.address b {font-size:clamp(1.15rem,5.6vw,1.6rem)}.address span{font-size:.86rem}
+.choices,.bins {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.stamp-choice,.bin {
+  display:grid; justify-items:center; gap:3px; min-width:0; padding:4px 3px;
+  color:#5c5e61; background:#f8f2db; border:1px solid #aaab8e; border-radius:8px;
+}
+.stamp-choice:hover,.bin:hover,.bin.drop {border-color:#6a8478;background:#e1ecd1}
+.stamp-art {
+  display:grid;place-items:center;width:27px;height:31px;padding:3px;color:#ffffe9;
+  background:radial-gradient(circle at center,#fff3da99 1.2px,transparent 1.7px) 0 0/5px 5px,var(--stamp);
+  border:1px solid #9a6e79;box-shadow:0 1px 2px #57506363;transform:rotate(5deg);
+}
+.stamp-art svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.stamp-slot .stamp-art{transform:rotate(7deg) scale(.92)}
+.postmark {
+  position:absolute;right:14%;top:21%;width:48px;aspect-ratio:1;display:grid;align-content:center;justify-items:center;
+  border:4px double #935b78;border-radius:50%;color:#935b78;font:700 .65rem serif;transform:rotate(17deg);
+  animation:postmark .28s ease-out;
+}
+.postmark i{font-style:normal;border-block:1px solid currentColor;padding-block:2px;letter-spacing:.12em}
+.postmark small{font:700 .54rem monospace;line-height:1;margin-top:2px}
+@keyframes postmark{from{transform:rotate(17deg) scale(1.42);opacity:.2}}
+.bin {color:#fff1d5;background:var(--bin);border-color:#7b7875}
+.bin:hover,.bin.drop {color:#fff7d9;background:color-mix(in srgb,var(--bin),#29243d 22%);border-color:#625669}
+.bin::before {content:"";display:block;width:54%;height:5px;border-radius:5px;background:#29273490;box-shadow:0 1px #fff1d46b}
+.letter.sent {animation:dispatch .43s forwards}
+@keyframes dispatch{to{transform:translateY(25%) rotate(8deg) scale(.73);opacity:.32}}
+@media(max-height:620px){.counter{min-height:118px}.letter{max-width:208px}.stamp-choice,.bin{font-size:.91rem}.address b{font-size:1.1rem}}

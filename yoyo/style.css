@@ -1,0 +1,18 @@
+:root {
+  --edge:#24223e; --fallback:#69617e;
+  --ink:#72445f; --paper:#fff0d5; --line:#9b6474; --trim:#f4c7bd; --shadow:#5a374e80;
+  --accent:#a75070; --button-text:#fff3d8;
+}
+.frame {background-image:url("assets/scene.webp");background-position:50% 55%}
+.tank {
+  position:relative; overflow:hidden; border:3px solid #596f87; border-radius:24px; min-width:0;
+  background:#6297a9; box-shadow:0 3px #b68a7b,inset 0 0 0 3px #bedbca;
+}
+.tank canvas {
+  display:block; width:100%; height:auto; max-height:min(34dvh,282px); touch-action:manipulation; cursor:crosshair; outline-offset:-4px;
+}
+.tank canvas:focus-visible {outline:3px solid #ffeab3}
+#collection canvas {width:47px;height:41px}
+#collection li {justify-content:start;padding-block:2px}
+#collection li small {margin-left:auto}
+#collection li.locked canvas {filter:grayscale(1);opacity:.31}

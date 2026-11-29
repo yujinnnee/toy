@@ -46,19 +46,21 @@ window.journeyAudio = (toggle, ambience) => {
     clearBed();
     if (!enabled || !scene) return;
     const train = scene === "train";
+    const rain = scene === "rain";
     const source = ctx.createBufferSource();
     const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     let sample = 0;
     for (let i = 0; i < data.length; i++) {
-      sample = (sample + (Math.random() * 2 - 1) * .05) / 1.05;
-      data[i] = sample;
+      const noise = Math.random() * 2 - 1;
+      sample = (sample + noise * .05) / 1.05;
+      data[i] = rain ? sample * .45 + noise * .16 : sample;
     }
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = train ? 245 : 730;
+    filter.frequency.value = train ? 245 : rain ? 2850 : 730;
     const volume = ctx.createGain();
-    volume.gain.value = train ? .37 : .22;
+    volume.gain.value = train ? .37 : rain ? .32 : .22;
     source.buffer = buffer;
     source.loop = true;
     source.connect(filter).connect(volume).connect(ctx.destination);
@@ -68,6 +70,8 @@ window.journeyAudio = (toggle, ambience) => {
       if (train) {
         tone(92,.085,.055,"triangle",0,42);
         tone(80,.09,.044,"triangle",.13,41);
+      } else if (rain) {
+        tone(690 + Math.random() * 530,.095,.023,"sine",0,440);
       } else {
         tone(120 + Math.random() * 100,.45,.018,"triangle",0,110);
       }

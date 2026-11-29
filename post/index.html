@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#63827a">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../journey/base.css">
+  <link rel="stylesheet" href="../matsuri/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../journey/audio.js" defer></script>
+  <script src="app.js" defer></script>
+  <title>빗소리 우체국 · TOY STUDIO</title>
+</head>
+<body>
+<main class="frame">
+  <header class="top">
+    <a class="icon-button" href="../index.html" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <div class="tools"><button class="icon-button sound" type="button" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 9q4 3 0 6m2-9q7 6 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <button class="icon-button record" type="button" aria-label="발송 기록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H6a2 2 0 0 1 0-4h12M5 4a2 2 0 0 0-2 2v12M8 8h7m-7 4h5"/></svg></button></div>
+  </header>
+  <div class="sign"><p lang="ja">雨の日の郵便局</p><h1>빗소리 우체국</h1></div>
+  <section class="desk" aria-labelledby="play-title">
+    <h2 id="play-title">편지에 우표 붙이기</h2>
+    <div class="counter">
+      <div id="letter" class="letter" aria-label="보낼 편지">
+        <span class="postal-mark" lang="ja">〒</span><span id="stamp-slot" class="stamp-slot"></span>
+        <div class="address"><small id="postal-code"></small><b id="address"></b><span id="recipient"></span></div>
+        <span class="postmark" aria-hidden="true" hidden><i lang="ja">引 受</i><small id="mark-date"></small></span>
+      </div>
+    </div>
+    <div id="choices" class="choices" aria-label="우표"></div>
+    <div id="bins" class="bins" aria-label="행선지별 우편 칸" hidden></div>
+    <p id="status" class="hint" role="status"></p>
+    <button class="primary" id="advance" type="button" hidden></button>
+  </section>
+</main>
+<dialog id="record" aria-labelledby="record-title">
+  <section class="book">
+    <header><h2 id="record-title">발송 기록</h2><form method="dialog"><button class="icon-button" aria-label="닫기" autofocus>×</button></form></header>
+    <ul id="collection"></ul>
+  </section>
+</dialog>
+</body>
+</html>

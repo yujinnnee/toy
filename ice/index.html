@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7bafa7">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../journey/base.css">
+  <link rel="stylesheet" href="../matsuri/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../journey/audio.js" defer></script>
+  <script src="app.js" defer></script>
+  <title>바닷가 빙수 가게 · TOY STUDIO</title>
+</head>
+<body>
+<main class="frame">
+  <header class="top">
+    <a class="icon-button" href="../index.html" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <div class="tools"><button class="icon-button sound" type="button" aria-label="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 9q4 3 0 6m2-9q7 6 0 12"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <button class="icon-button record" type="button" aria-label="빙수 수첩"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H6a2 2 0 0 1 0-4h12M5 4a2 2 0 0 0-2 2v12M8 8h7m-7 4h5"/></svg></button></div>
+  </header>
+  <div class="sign"><p lang="ja">海辺のかき氷</p><h1>바닷가 빙수 가게</h1></div>
+  <section class="desk" aria-labelledby="play-title">
+    <h2 id="play-title">얼음 갈기</h2>
+    <div id="counter" class="counter">
+      <canvas id="dessert" width="640" height="410" role="img" aria-label="얼음이 쌓이는 유리 그릇"></canvas>
+      <div class="shaver" id="shaver" aria-hidden="true"><i></i><b></b><span id="wheel"></span></div>
+      <div id="turn-area" aria-hidden="true"></div>
+    </div>
+    <div class="meter" id="meter"><label for="ice-level">눈꽃 얼음</label><progress id="ice-level" max="100" value="0"></progress></div>
+    <div id="choices" class="choices" hidden></div>
+    <p id="status" class="hint" role="status">손잡이를 밀거나 버튼을 눌러 얼음을 갈아요.</p>
+    <button class="primary" id="advance" type="button">손잡이 돌리기</button>
+  </section>
+</main>
+<dialog id="record" aria-labelledby="record-title">
+  <section class="book">
+    <header><h2 id="record-title">빙수 수첩</h2><form method="dialog"><button class="icon-button" aria-label="닫기" autofocus>×</button></form></header>
+    <ul id="collection"></ul>
+  </section>
+</dialog>
+</body>
+</html>
