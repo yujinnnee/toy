@@ -1,21 +1,28 @@
 const houseRooms = {
-  yard: {
-    ko:"마당", jp:"庭", tint:"#4b875b", floor:[84,95], neighbors:["entry","living","street"],
+  front: {
+    ko:"집 앞", jp:"家の前", tint:"#6483ad", floor:[84,95], neighbors:["entry","yard","street"],
     spots:[
-      {id:"dog",label:"흰둥이",pin:[22,76],foot:[23,87]},
       {door:"entry",label:"현관으로",pin:[75,64],foot:[77,85]},
-      {door:"living",label:"거실 창문",pin:[40,59],foot:[38,85]},
-      {door:"street",label:"대문 밖으로",pin:[86,93],foot:[84,93]}
+      {door:"yard",label:"마당 옆길",pin:[15,86],foot:[15,87]},
+      {door:"street",label:"골목으로",pin:[86,93],foot:[84,93]}
+    ]
+  },
+  yard: {
+    ko:"마당", jp:"庭", tint:"#4b875b", neighbors:["front","living"],
+    spots:[
+      {id:"dog",label:"흰둥이",pin:[41,74],foot:[43,88]},
+      {door:"living",label:"거실 미닫이문",pin:[75,63],foot:[77,81]},
+      {door:"front",label:"집 앞 옆길로",pin:[15,74],foot:[12,83]}
     ]
   },
   entry: {
-    ko:"현관", jp:"玄関", tint:"#478cac", neighbors:["yard","living","kitchen"],
+    ko:"현관", jp:"玄関", tint:"#478cac", neighbors:["front","living","kitchen"],
     spots:[
       {id:"shoes",label:"작은 신발",pin:[19,84],foot:[23,86]},
       {id:"phone",label:"집 전화기",pin:[83,37],foot:[76,82]},
       {door:"living",label:"거실로",pin:[37,44],foot:[36,82]},
       {door:"kitchen",label:"부엌으로",pin:[54,30],foot:[54,81]},
-      {door:"yard",label:"마당으로",pin:[76,94],foot:[79,93]}
+      {door:"front",label:"집 앞으로",pin:[76,94],foot:[79,93]}
     ]
   },
   living: {
@@ -23,7 +30,7 @@ const houseRooms = {
     spots:[
       {id:"tv",label:"텔레비전",pin:[16,39],foot:[22,83]},
       {id:"snack",label:"초코비",pin:[86,75],foot:[83,86]},
-      {door:"yard",label:"마당 창문",pin:[53,42],foot:[49,80]},
+      {door:"yard",label:"마당으로",pin:[53,42],foot:[49,80]},
       {door:"entry",label:"현관으로",pin:[18,94],foot:[16,93]},
       {door:"kitchen",label:"부엌으로",pin:[86,93],foot:[87,93]}
     ]
@@ -47,10 +54,10 @@ const houseRooms = {
     ]
   },
   street: {
-    ko:"집 앞 골목", jp:"家の前", tint:"#557eab", neighbors:["yard"],
+    ko:"집 앞 골목", jp:"路地", tint:"#557eab", neighbors:["front"],
     spots:[
       {id:"car",label:"아빠 자동차",pin:[43,56],foot:[46,85]},
-      {door:"yard",label:"대문 안으로",pin:[87,49],foot:[82,82]}
+      {door:"front",label:"집 앞으로",pin:[87,49],foot:[82,82]}
     ]
   }
 };

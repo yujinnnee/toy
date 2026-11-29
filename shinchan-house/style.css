@@ -58,7 +58,7 @@
   height:auto;pointer-events:none;transform:translate(-50%,-93%) scale(calc(.86 + var(--depth,0) * .2));
   transform-origin:50% 93%;filter:drop-shadow(0 1px 1px #795b5460);
 }
-.yard-dog {left:22%;top:87%;transform:translate(-50%,-82%);width:clamp(56px,10.5dvh,87px);z-index:1}
+.yard-dog {left:41%;top:86%;transform:translate(-50%,-82%);width:clamp(56px,10.5dvh,87px);z-index:1}
 .foot-target {
   position:absolute;z-index:2;left:47%;top:91%;width:21px;height:9px;transform:translate(-50%,-50%);
   border-radius:50%;background:#fff0b556;border:1.5px solid #fff2c8;pointer-events:none;
@@ -103,10 +103,11 @@ dialog {width:min(94vw,440px);max-height:86dvh;overflow:auto;color:#684c5d}
 .activity-status {margin:0;font-size:clamp(.88rem,3.7vw,1.03rem);min-height:1.15em}
 #room-map,#findings {list-style:none;padding:0;margin:7px 0 0;display:grid;gap:4px}
 #room-map {
-  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"street yard living" "street entry kitchen" "street entry tatami";
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"street front yard" "street entry living" "street tatami kitchen";
   padding:4px;border:1px solid #d5b596;border-radius:8px;background:#eadabc;
 }
 #room-map li[data-room=yard]{grid-area:yard;align-content:center}
+#room-map li[data-room=front]{grid-area:front;align-content:center}
 #room-map li[data-room=street]{grid-area:street;align-content:center}
 #room-map li[data-room=entry]{grid-area:entry;align-content:center}
 #room-map li[data-room=living]{grid-area:living}
@@ -123,7 +124,7 @@ dialog {width:min(94vw,440px);max-height:86dvh;overflow:auto;color:#684c5d}
   overflow:hidden;position:relative;isolation:isolate;height:clamp(115px,27dvh,208px);
   border:1px solid #b79187;border-radius:10px;background:linear-gradient(#dfedc2,#a5be83);
 }
-.dog-play {background:radial-gradient(ellipse at 62% 78%,#c6d995 0 22%,transparent 62%),repeating-linear-gradient(6deg,#adc590 0 6px,#b9cc98 7px 14px)}
+.dog-play {background:#aec690 url("assets/yard.webp") center 75% / cover no-repeat}
 .dog-play canvas {position:absolute;inset:auto auto 11% 14%;width:40%;height:auto}
 .toy-ball {
   position:absolute;left:36%;bottom:17%;width:24px;aspect-ratio:1;border-radius:50%;border:1px solid #9d6673;

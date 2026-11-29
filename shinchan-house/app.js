@@ -8,9 +8,12 @@ const book=el("book");
 const dog=el("yard-dog");
 const audio=journeyAudio(document.querySelector(".sound"),null);
 const storage=journeyStore("toy.shinchan-house.exploration",{});
+const layoutVersion=2;
 const prior=storage.read();
 const seen=new Set(Array.isArray(prior.seen)?prior.seen.filter(id=>Object.hasOwn(houseFinds,id)):[]);
-const visited=new Set(Array.isArray(prior.visited)?prior.visited.filter(id=>Object.hasOwn(houseRooms,id)):[]);
+const visited=new Set((Array.isArray(prior.visited)?prior.visited:[])
+  .map(id=>prior.layout!==layoutVersion&&id==="yard"?"front":id)
+  .filter(id=>Object.hasOwn(houseRooms,id)));
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const images=Object.fromEntries(Object.keys(houseRooms).map(id=>{
   const image=new Image();
@@ -18,7 +21,7 @@ const images=Object.fromEntries(Object.keys(houseRooms).map(id=>{
   return [id,image];
 }));
 const blocked=()=>activity.open||book.open||transitioning;
-let room="yard";
+let room="front";
 let transitioning=false;
 let active=null;
 let opener=null;
@@ -31,7 +34,7 @@ const walking=moveAroundHouse({
     active=spot;
     el("interact").disabled=!spot;
     el("interact").textContent=spot ? (spot.door?spot.label:`${spot.label} 살펴보기`) : "둘러보기";
-    el("status").textContent=spot ? `${spot.label} 앞에 도착했어요.` : "방향키나 바닥 터치로 걸어요.";
+    el("status").textContent=spot ? (spot.door?"입구에 도착했어요.":`${spot.label} 앞에 도착했어요.`) : "방향키나 바닥 터치로 걸어요.";
   },
   onArrive(spot) {
     if(spot.door)changeRoom(spot.door);
@@ -40,7 +43,7 @@ const walking=moveAroundHouse({
 });
 walking.setFootstep(()=>audio.play("step"));
 
-function save() { storage.write({seen:[...seen],visited:[...visited]}); }
+function save() { storage.write({layout:layoutVersion,seen:[...seen],visited:[...visited]}); }
 function discover(id) {
   if(seen.has(id))return;
   seen.add(id);
@@ -81,7 +84,7 @@ async function changeRoom(next) {
   const previous=room;
   try {
     await images[next].decode();
-    const opening=previous==="yard" && next==="entry" && !motion.matches;
+    const opening=previous==="front" && next==="entry" && !motion.matches;
     if(opening){
       await threshold.decode();
       threshold.hidden=false;
@@ -337,4 +340,4 @@ function yardFrame(time) {
   requestAnimationFrame(yardFrame);
 }
 requestAnimationFrame(yardFrame);
-renderRoom("yard");
+renderRoom("front");
