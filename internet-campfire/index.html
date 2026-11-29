@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152039">
+  <meta name="description" content="성냥을 켜고 모닥불을 지피며 밤의 자연 소리를 듣는 작은 야영지.">
+  <title>INTERNET CAMPFIRE · TOY STUDIO</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="preload" href="assets/forest.webp" as="image">
+  <link rel="stylesheet" href="../journey/touch.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../journey/audio.js" defer></script>
+  <script src="camp.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="camp-app">
+    <header class="header">
+      <a href="../index.html" class="plate" aria-label="토이 스튜디오로"><canvas data-icon="home" width="52" height="52" aria-hidden="true"></canvas></a>
+      <div class="title"><p>INTERNET CAMPFIRE</p><h1>인터넷 모닥불</h1></div>
+      <button type="button" class="plate" id="sound" aria-label="소리 설정" aria-haspopup="dialog"><canvas data-icon="mute" width="52" height="52" aria-hidden="true"></canvas></button>
+    </header>
+
+    <section class="stage" id="stage" aria-label="별이 보이는 야영지">
+      <img class="scene" id="scene" src="assets/forest.webp" alt="">
+      <canvas class="picture" id="picture" role="img" aria-label="돌로 둘러싼 장작과 캠핑 도구"></canvas>
+      <button type="button" class="scene-target sky" id="sky" aria-label="밤하늘 올려다보기"></button>
+      <button type="button" class="scene-target fire" id="fire" aria-label="장작에 불 붙이기" disabled></button>
+      <button type="button" class="scene-target mug" id="mug" aria-label="머그컵"></button>
+      <button type="button" class="scene-target snack" id="snack" aria-label="마시멜로 꼬치" hidden></button>
+      <button type="button" class="scene-target pot" id="pot" aria-label="주전자" hidden></button>
+      <button type="button" class="scene-target lamp" id="lamp" aria-label="캠핑 랜턴" aria-pressed="false"></button>
+      <div class="scene-tools">
+        <button type="button" id="location" aria-label="배경 선택, 현재 깊은 숲속" aria-haspopup="dialog"><canvas data-icon="mountain" width="44" height="44" aria-hidden="true"></canvas><span>깊은 숲속</span></button>
+        <button type="button" id="auto" aria-label="불멍 모드" aria-pressed="false"><canvas data-icon="auto" width="44" height="44" aria-hidden="true"></canvas><span>불멍</span></button>
+      </div>
+      <p class="toast" id="toast" aria-hidden="true">성냥을 켜고 장작에 가져가요.</p>
+      <span class="sr-only" id="status" role="status"></span>
+    </section>
+
+    <footer class="tray">
+      <div id="tools" class="tools" role="group" aria-label="캠핑 도구"></div>
+    </footer>
+  </main>
+
+  <dialog id="places" aria-labelledby="places-title">
+    <section class="card">
+      <header><h2 id="places-title">야영지 고르기</h2><form method="dialog"><button type="submit" class="plate" aria-label="닫기">×</button></form></header>
+      <div id="places-list" class="places-list"></div>
+    </section>
+  </dialog>
+  <dialog id="mixer" aria-labelledby="mixer-title">
+    <section class="card">
+      <header><h2 id="mixer-title">소리 설정</h2><form method="dialog"><button type="submit" class="plate" aria-label="닫기">×</button></form></header>
+      <button class="audio-toggle" id="audio-toggle" type="button" aria-pressed="false">소리 켜기</button>
+      <div class="levels" id="levels"></div>
+    </section>
+  </dialog>
+</body>
+</html>
