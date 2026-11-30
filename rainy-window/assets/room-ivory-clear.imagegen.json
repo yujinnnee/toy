@@ -1,0 +1,7 @@
+{
+  "tool": "image_gen.imagegen (built-in)",
+  "source": "room-ivory.png",
+  "output": "room-ivory-clear.png",
+  "transparent_background": true,
+  "prompt": "Precise object removal edit of the supplied room overlay. Remove ONLY the entire potted plant at bottom right, including every leaf, stem, pot and its cast shadow. Reconstruct the plain ivory plaster wall and ivory painted wooden windowsill behind it, with continuous natural grain, shading and texture. Leave that right-hand area completely empty. Preserve everything else EXACTLY: canvas size, ivory palette, window frame geometry and position, central transparent window opening, mug and books placement and size, lighting and camera. Do not add any objects. Preserve existing alpha transparency and silhouette. No greenery, no pots, no flowers. Production game asset, not a mockup."
+}

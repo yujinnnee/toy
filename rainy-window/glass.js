@@ -10,11 +10,11 @@ function rainOnGlass(){
   let width=1,height=1,counter=0,quiet=0,dry=0,merged=0;
 
   function newDrop(x,y,slide=0){
-    const r=1.03+Math.random()**2.32*3;
-    drops.push({x,y,r,vy:slide,age:Math.random()*7,twist:Math.random()*7,lastY:y,forced:0,used:false});
+    const r=.55+Math.random()**2.1*2.15;
+    drops.push({x,y,r,vy:slide,age:Math.random()*7,twist:Math.random()*7,lastX:x,lastY:y,forced:0,used:false});
   }
   function resize(w,h,goal){
-    for(const d of drops){d.x*=w/width;d.y*=h/height;d.lastY=d.y;}
+    for(const d of drops){d.x*=w/width;d.y*=h/height;d.lastX=d.x;d.lastY=d.y;}
     trails.length=0;
     width=w;
     height=h;
@@ -59,7 +59,7 @@ function rainOnGlass(){
             const mass=d.r*d.r+p.r*p.r;
             d.x=(d.x*d.r*d.r+p.x*p.r*p.r)/mass;
             d.y=(d.y*d.r*d.r+p.y*p.r*p.r)/mass;
-            d.r=Math.min(7.9,Math.sqrt(mass));
+            d.r=Math.min(4.5,Math.sqrt(mass));
             d.vy=Math.max(d.vy,p.vy,d.r>3?8+d.r*2.9:0);
             d.forced=Math.max(d.forced,p.forced);
             p.used=true;
@@ -104,8 +104,9 @@ function rainOnGlass(){
       d.vy=Math.min(167,d.vy+dt*(9+d.r*7));
       d.y+=d.vy*dt*(.72+.28*Math.sin(d.age*4.3+d.twist)**2+.09*Math.sin(d.age*9.1));
       d.x+=dt*(Math.sin(d.age*2.8+d.twist)*4.2+Math.sin(d.age*5.8+d.twist)*2);
-      if(d.y-d.lastY>4.8){
-        trails.push({x:d.x,y:d.y-2,length:d.y-d.lastY+1,width:d.r*.37,life:1.17+Math.random()*.67});
+      if(d.y-d.lastY>2.6){
+        trails.push({x1:d.lastX,y1:d.lastY,x2:d.x,y2:d.y,width:clamp(d.r*.48,.55,1.7),life:8});
+        d.lastX=d.x;
         d.lastY=d.y;
       }
     }
@@ -117,40 +118,50 @@ function rainOnGlass(){
       const d=drops[i];
       if(d.used||d.y>height+14||d.x<-12||d.x>width+12)drops.splice(i,1);
     }
-    if(trails.length>270)trails.splice(0,trails.length-270);
+    if(trails.length>1200)trails.splice(0,trails.length-1200);
   }
 
   function paint(ctx,out,shift,density){
     for(const trail of trails){
-      const y=trail.y+shift;
-      if(y<-4||y>height)continue;
+      const y1=trail.y1+shift,y2=trail.y2+shift;
+      if(y2<-4||y1>height)continue;
       ctx.save();
-      ctx.globalAlpha=.22*clamp(trail.life);
-      trace(ctx,`M${trail.x+1} ${y-trail.length} q-2 2 -1 ${trail.length}`,null,"#e9f3f9",Math.max(.55,trail.width));
+      ctx.globalAlpha=.1*clamp(trail.life/4);
+      ctx.lineCap="round";
+      trace(ctx,`M${trail.x1} ${y1} L${trail.x2} ${y2}`,null,"#f4f7ef",trail.width);
       ctx.restore();
     }
     for(const drop of drops){
       const {x,r,vy}=drop,y=drop.y+shift;
       if(y<-10||y>height+10)continue;
-      const tall=r*(1.05+(vy>0?Math.min(.75,vy*.005):0));
-      const paint=gradient(ctx,y-tall,y+tall,["#eef9fb85","#6e89af20","#42567a73"]);
-      if(r>2.35 && x>10 && x<width-10 && y>10 && y<height-10){
+      const wide=r*(.83+grain(drop.twist)*.15);
+      const tall=r*(1.12+(vy>0?Math.min(.65,vy*.004):0));
+      const shape=new Path2D();
+      shape.moveTo(x,y-tall);
+      shape.bezierCurveTo(x+wide*.72,y-tall*.95,x+wide,y-tall*.15,x+wide*.92,y+tall*.35);
+      shape.bezierCurveTo(x+wide*.76,y+tall*1.13,x-wide*.82,y+tall*1.05,x-wide*.94,y+tall*.27);
+      shape.bezierCurveTo(x-wide*1.06,y-tall*.38,x-wide*.53,y-tall*.98,x,y-tall);
+      shape.closePath();
+      if(r>1.15 && x>10 && x<width-10 && y>10 && y<height-10){
         ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(x,y,r,tall,0,0,Math.PI*2);
-        ctx.clip();
-        ctx.globalAlpha=.75;
-        const size=r*3.08;
-        const sx=clamp(x-r*1.34,0,width-size)*density;
-        const sy=clamp(y-tall*.7+2,0,height-size)*density;
-        ctx.drawImage(out,sx,sy,size*density,size*density,x-r,y-tall,r*2,tall*2);
+        ctx.clip(shape);
+        ctx.globalAlpha=.38;
+        const size=r*2.35;
+        const sx=clamp(x-size*.5,0,width-size)*density;
+        const sy=clamp(y-size*.5,0,height-size)*density;
+        ctx.drawImage(out,sx,sy,size*density,size*density,x-wide,y-tall,wide*2,tall*2);
         ctx.restore();
       }
-      ellipse(ctx,x,y,r,tall,paint,"#7383a795",r>3.1?.73:.42);
-      ellipse(ctx,x-r*.26,y-tall*.44,Math.max(.49,r*.43),Math.max(.42,r*.25),"#f6fcfcc5");
-      if(vy>27){
-        trace(ctx,`M${x+.5} ${y-tall-4} Q${x-1} ${y-tall-11} ${x+1} ${y-tall-18}`,null,"#dbf0f680",.65);
+      ctx.save();
+      ctx.fillStyle=gradient(ctx,y-tall,y+tall,["#f5f6ed18","#ffffff00","#34483b25"]);
+      ctx.fill(shape);
+      ctx.strokeStyle="#edf1e72d";
+      ctx.lineWidth=.4;
+      ctx.stroke(shape);
+      if(r>1){
+        trace(ctx,`M${x-wide*.65} ${y-tall*.1} Q${x-wide*.62} ${y-tall*.78} ${x} ${y-tall*.8}`,null,"#f7faf06b",.45);
       }
+      ctx.restore();
     }
   }
 
@@ -228,13 +239,13 @@ function makeGlass(canvas){
     const blurContext=blur.getContext("2d");
     blurContext.drawImage(outside,0,0,blur.width,blur.height);
     const matte=fog.getContext("2d");
-    const shift=-height*.545*open, edge=height+shift;
+    const shift=-height*windowLiftRatio*open, edge=height+shift;
     matte.setTransform(1,0,0,1,0,0);
     matte.clearRect(0,0,fog.width,fog.height);
     matte.imageSmoothingQuality="high";
     matte.drawImage(blur,0,0,fog.width,fog.height);
     matte.setTransform(density,0,0,density,0,0);
-    matte.fillStyle=gradient(matte,0,height,["#e3e9f3a0","#c8d4e64a","#d7e2ef4f","#dbe2f0a6"]);
+    matte.fillStyle=gradient(matte,0,height,["#e3ebe6a0","#c8d7cf4a","#d7e3dd4f","#dfe5dca6"]);
     matte.fillRect(0,0,width,height);
     matte.drawImage(flecks,0,0,width,height);
     if(painted){
@@ -253,7 +264,7 @@ function makeGlass(canvas){
     ctx.lineJoin="round";
     ctx.lineCap="round";
     rain.paint(ctx,outside,shift,density);
-    const glint=gradient(ctx,0,height,lit?["#fff0e823","#eef4ff09","#fffff400"]:["#dce5ff14","#eef4ff05","#dde3f700"]);
+    const glint=gradient(ctx,0,height,lit?["#fff1d923","#eef4ec09","#fffff400"]:["#dce5df14","#eef4ec05","#dde3df00"]);
     trace(ctx,`M${width*.07} 0 H${width*.185} L${width*.92} ${height*.77} H${width*.79}Z`,glint);
     if(cursor){
       ellipse(ctx,cursor.x,cursor.y,11,11,null,"#f8f4e5",1.4);

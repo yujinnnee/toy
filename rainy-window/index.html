@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e3e3ef">
+  <meta name="theme-color" content="#f7f4eb">
   <meta name="description" content="비 오는 날, 김이 서린 창문에 손끝으로 그림을 그리는 작은 창가.">
   <title>RAINY WINDOW · TOY STUDIO</title>
   <link rel="icon" href="../favicon.png">
-  <link rel="preload" as="image" href="assets/room.webp">
-  <link rel="preload" as="image" href="assets/japan.webp">
+  <link rel="preload" as="image" href="assets/room-ivory-clear.png">
+  <link rel="preload" as="image" href="assets/japan-quiet.webp">
   <link rel="stylesheet" href="../journey/touch.css">
   <link rel="stylesheet" href="style.css">
   <script src="scenes.js" defer></script>
@@ -26,14 +26,14 @@
     </header>
 
     <section id="room" class="room" aria-label="비가 내리는 창가">
+      <div class="window-cutout">
       <div id="aperture" class="aperture">
         <canvas id="pane" tabindex="0" role="img" aria-label="김이 서린 유리창" aria-describedby="drawing-help">캔버스를 지원하는 브라우저에서 유리창에 그릴 수 있어요.</canvas>
         <span id="drawing-help" class="sr">손가락이나 마우스로 유리를 닦아요. 키보드에서는 방향키를 누르며 스페이스 키로 닦을 수 있어요.</span>
         <button type="button" id="sash" class="sash" aria-label="창문 손잡이로 열기" aria-pressed="false"><i aria-hidden="true"></i></button>
-        <button type="button" id="left" class="curtain left" role="slider" aria-label="왼쪽 커튼" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i></button>
-        <button type="button" id="right" class="curtain right" role="slider" aria-label="오른쪽 커튼" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i></button>
       </div>
-      <img class="frame" src="assets/room.webp" alt="">
+      </div>
+      <img class="frame" src="assets/room-ivory-clear.png" alt="">
       <div class="room-tone" aria-hidden="true"></div>
       <canvas id="steam" class="steam" aria-hidden="true"></canvas>
       <p class="notice" id="notice" aria-hidden="true">손끝으로 유리를 닦아 보세요.</p>

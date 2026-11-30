@@ -7,7 +7,7 @@ const cache=new Map();
 const clock={day:0,night:0};
 let setting=rainfall[1],moment=times[1],lit=true,roomDim=0;
 let open=0,openGoal=0,draggingWindow=null,stroke=null,keyDrawing=false,cursor=null;
-let left=0,right=0,clothDrag=null,width=1,height=1,density=1;
+let width=1,height=1,density=1;
 let nowTime=0,lastTick=0,lightningAt=Infinity,flash=0,noticeTimer,loadId=0;
 const audio=rainySound(world.scene,setting);
 
@@ -21,7 +21,7 @@ const tiles=scenes.map(scene=>{
   image.alt="";
   image.loading="lazy";
   image.decoding="async";
-  image.src=`assets/${scene.id}.webp`;
+  image.src=`assets/${scene.image}`;
   name.textContent=scene.name;
   button.append(image,name);
   button.onclick=()=>{places.close();changeScene(scene);};
@@ -64,7 +64,7 @@ function getImage(scene){
   if(cache.has(scene))return cache.get(scene);
   const image=new Image();
   image.decoding="async";
-  image.src=`assets/${scene.id}.webp`;
+  image.src=`assets/${scene.image}`;
   const response=image.decode().then(()=>image).catch(error=>{
     cache.delete(scene);
     throw error;
@@ -151,7 +151,7 @@ sash.addEventListener("pointermove",event=>{
   const delta=draggingWindow.y-event.clientY;
   if(!draggingWindow.moved&&Math.abs(delta)>5)draggingWindow.moved=true;
   if(!draggingWindow.moved)return;
-  openGoal=clamp(draggingWindow.start+delta/(height*.545));
+  openGoal=clamp(draggingWindow.start+delta/(height*windowLiftRatio));
   open=openGoal;
 });
 for(const type of ["pointerup","pointercancel","lostpointercapture"]){
@@ -164,57 +164,12 @@ for(const type of ["pointerup","pointercancel","lostpointercapture"]){
   });
 }
 
-function setCloth(side,amount){
-  const value=clamp(amount);
-  if(side==="left")left=value;
-  else right=value;
-  const proportion=7.6+value*43.1;
-  aperture.style.setProperty(`--${side}-cloth`,`${proportion}%`);
-  $(side).setAttribute("aria-valuenow",String(Math.round(value*100)));
-  $(side).setAttribute("aria-valuetext",value>.94?"닫힘":value<.03?"열림":`${Math.round(value*100)}% 닫힘`);
-}
-
-for(const side of ["left","right"]){
-  const curtain=$(side),direction=side==="left"?1:-1;
-  const read=()=>side==="left"?left:right;
-  curtain.onclick=event=>{if(event.detail===0)setCloth(side,read()>.5?0:1);};
-  curtain.addEventListener("pointerdown",event=>{
-    if(clothDrag||event.button!==0)return;
-    curtain.setPointerCapture(event.pointerId);
-    clothDrag={id:event.pointerId,side,x:event.clientX,initial:read(),moved:false};
-  });
-  curtain.addEventListener("pointermove",event=>{
-    if(!clothDrag||clothDrag.side!==side||clothDrag.id!==event.pointerId)return;
-    const delta=event.clientX-clothDrag.x;
-    if(!clothDrag.moved&&Math.abs(delta)>5)clothDrag.moved=true;
-    if(clothDrag.moved)setCloth(side,clothDrag.initial+direction*delta/(width*.431));
-  });
-  for(const type of ["pointerup","pointercancel","lostpointercapture"]){
-    curtain.addEventListener(type,event=>{
-      if(!clothDrag||clothDrag.side!==side||clothDrag.id!==event.pointerId)return;
-      const {moved}=clothDrag;
-      clothDrag=null;
-      if(type==="pointerup"&&!moved)setCloth(side,read()>.5?0:1);
-    });
-  }
-  curtain.addEventListener("keydown",event=>{
-    const steps={ArrowLeft:-direction*.08,ArrowRight:direction*.08,ArrowUp:.08,ArrowDown:-.08};
-    if(event.key==="Home"||event.key==="End"){
-      event.preventDefault();
-      setCloth(side,event.key==="Home"?0:1);
-    }else if(Object.hasOwn(steps,event.key)){
-      event.preventDefault();
-      setCloth(side,read()+steps[event.key]);
-    }
-  });
-}
-
 function point(event){
   const bounds=canvas.getBoundingClientRect();
   return {x:event.clientX-bounds.left,y:event.clientY-bounds.top};
 }
-function edge(){return height*(1-open*.545);}
-function liftOffset(){return height*.545*open;}
+function edge(){return height*(1-open*windowLiftRatio);}
+function liftOffset(){return height*windowLiftRatio*open;}
 function wipeBetween(a,b,r){
   const dx=b.x-a.x,dy=b.y-a.y, steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/4.8));
   for(let i=0;i<=steps;i++){
@@ -293,7 +248,7 @@ function step(now){
     open=touchMotion.matches?openGoal:decay(open,openGoal,dt,8.5);
     if(Math.abs(openGoal-open)<.002)open=openGoal;
   }
-  aperture.style.setProperty("--sash",`${(1-open*.545)*100}%`);
+  aperture.style.setProperty("--sash",`${(1-open*windowLiftRatio)*100}%`);
   clock.day=decay(clock.day,Number(moment.id==="day"),dt,3.22);
   clock.night=decay(clock.night,Number(moment.id==="night"),dt,3.22);
   roomDim=decay(roomDim,lit?.055*clock.night:.34+clock.night*.15,dt,5.5);

@@ -1,0 +1,7 @@
+{
+  "tool": "image_gen.imagegen (built-in)",
+  "source": "room.webp",
+  "output": "room-warm.png",
+  "transparent_background": true,
+  "prompt": "Edit target: the supplied rainy-window room frame asset. This is a production transparent overlay for a cozy rain-on-window app. Preserve EXACT canvas proportions, exact large window aperture shape and placement, exact mug, books and potted plant positions and sizes, exact camera/framing and empty aperture. Window opening must be fully alpha transparent, not black, no scenery inside it. Change ALL purple/lavender/lilac/blue-violet room colors to natural warm neutrals: medium smoked oak window trim and wooden sill, softly textured warm ivory/plaster walls, a matte warm white ceramic mug, muted sage green plant pot, oatmeal linen and faded brown books. A wistful quiet rainy afternoon reading nook, restrained warm lamplight on timber, tactile painterly realism matching source, understated comfortable lived-in mood. No purple cast anywhere, no pink, no people, no cars, no extra objects, no window dividers, no glass, no curtains, no text. Keep aperture geometry absolutely unchanged so the existing interactive window fits."
+}
