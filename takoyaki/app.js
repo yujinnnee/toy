@@ -13,16 +13,16 @@
   const randomOrder = () => Math.floor(Math.random() * menu.length)
 
   const steps = {
-    pour: { title: '반죽 붓기', hint: '빈 홈을 누르거나 쓸어 주전자로 반죽을 부어요.', tool: 'kettle', toolName: '반죽 주전자', piece: 0, next: 'fill' },
+    pour: { title: '반죽 붓기', hint: '빈 홈을 누르거나 쓸어 반죽 깔때기로 채워요.', tool: 'kettle', toolName: '스테인리스 반죽 깔때기', piece: 0, next: 'fill' },
     fill: { title: '문어 넣기', hint: '반죽마다 문어 한 조각씩 넣어요.', tool: 'octopus', toolName: '손질한 문어', piece: 1, next: 'first-heat' },
     'first-heat': { title: '아랫면 굽기', hint: '가장자리가 익을 때까지 기다려요.', duration: 2500, next: 'flip' },
     flip: { title: '세 번씩 돌리기', hint: '한 알을 세 번 눌러 동그랗게 굴려요.', tool: 'pick', toolName: '타코야끼 꼬치', piece: 2, next: 'finish-heat' },
     'finish-heat': { title: '노릇하게 마무리', hint: '뒤집은 쪽도 익혀요.', duration: 2100, next: 'box' },
     box: { title: '종이 나룻배에 담기', hint: '다 익은 타코야끼를 눌러 하나씩 옮겨요.', tool: 'tray', toolName: '종이 나룻배', piece: 4, next: 'choose-sauce' },
-    'choose-sauce': { title: '소스 고르기', hint: '손님 주문과 같은 메뉴를 눌러요.', tool: 'brush', toolName: '소스 붓', tray: true },
+    'choose-sauce': { title: '양념통 고르기', hint: '손님 주문에 맞는 소스 양념통을 골라요.', tray: true },
     sauce: { title: '붓으로 소스 바르기', hint: '타코야끼 위를 눌러 소스를 바르거나, 붓으로 쓸어요.', tool: 'brush', toolName: '소스 붓', tray: true, piece: 5, next: 'bonito' },
-    bonito: { title: '가쓰오부시 뿌리기', hint: '종이 나룻배를 눌러 한 판에 뿌려요.', action: '한 판에 뿌리기', tray: true },
-    seasoning: { title: '가쓰오부시 뿌리기', hint: '여섯 알에 골고루 뿌리는 중…', tool: 'flakes', toolName: '가쓰오부시', tray: true },
+    bonito: { title: '가쓰오부시 뿌리기', hint: '나룻배를 눌러 집게로 골고루 듬뿍 뿌려요.', tool: 'flakes', toolName: '가쓰오부시 집게', action: '가쓰오부시 듬뿍 뿌리기', tray: true },
+    seasoning: { title: '가쓰오부시 뿌리기', hint: '집게로 여섯 알 위에 푸짐하게 얹는 중…', tool: 'flakes', toolName: '가쓰오부시 집게', tray: true },
     serve: { title: '서빙하기', hint: '주문하신 타코야끼가 완성됐어요.', action: '손님에게 건네기', tray: true },
     pay: { title: '계산하기', hint: '손님이 내민 돈을 눌러 받아요.', tray: true },
     next: { title: '계산 완료!', hint: '잘 먹겠습니다!', action: '다음 손님 받기', tray: true },
@@ -31,22 +31,40 @@
   const sound = journeyAudio(document.querySelector('.sound'), null)
   const guest = document.querySelector('.guest')
 
-  const octopusArtwork = `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="#634840" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M3 10c2-3 5-3 8 0 3 3 3 6 6 6 2 0 3-2 3-4 0-2-2-3-3-2-1 1-2 0-1-1 1-2 4-2 5 0 3 3 1 9-2 11-4 3-8 0-11-2l-4-4c-2-1-2-3-1-4Z" fill="#9f5d83"/>
-      <path d="M10 10c3 3 4 7 8 7 2 0 3-2 4-4" fill="none" stroke="#dda1af" stroke-width="1.2"/>
-      <ellipse cx="6" cy="11.6" rx="3" ry="3.4" transform="rotate(-30 6 11.6)" fill="#ffe2d1" stroke="#793f60"/>
-      <path d="M4.6 10.6q1.1-.8 2 .5" fill="none" stroke="#e3a894" stroke-width="1"/>
-      <ellipse cx="9.9" cy="17.2" rx="1.85" ry="1.3" transform="rotate(38 9.9 17.2)" fill="#ffd0c5" stroke="#74435d" stroke-width=".85"/>
-      <ellipse cx="13.7" cy="19.3" rx="1.65" ry="1.12" fill="#ffd0c5" stroke="#74435d" stroke-width=".85"/>
-      <ellipse cx="17.3" cy="19.6" rx="1.35" ry=".95" fill="#ffd0c5" stroke="#74435d" stroke-width=".8"/>
+  const octopusArtwork = `<svg viewBox="0 0 32 32" aria-hidden="true" stroke="#874b63" stroke-width="1.2" stroke-linejoin="round">
+      <path d="m7 9 15-3 5 8-3 11-15 2-5-9Z" fill="#a95e78"/>
+      <path d="m7 9 15-3 5 8-15 4-8-6Z" fill="#fff0df"/>
+      <path d="m12 18 15-4-3 11-15 2Z" fill="#c27c91"/>
+      <path d="m9 11 10-2 4 4-10 2Z" fill="#f7d7c9" stroke="none"/>
+      <ellipse cx="17" cy="22" rx="2.7" ry="1.8" fill="#ffe2d8"/>
+      <ellipse cx="23" cy="20" rx="2" ry="1.5" fill="#ffe2d8"/>
     </svg>`
 
+  const batterArtwork = `<svg viewBox="0 0 100 110" aria-hidden="true" stroke="#68757b" stroke-width="2" stroke-linejoin="round">
+    <defs><linearGradient id="steel-batter"><stop stop-color="#76868e"/><stop offset=".28" stop-color="#f7fafb"/><stop offset=".52" stop-color="#a4b2b9"/><stop offset=".76" stop-color="#e8eef0"/><stop offset="1" stop-color="#6b7a83"/></linearGradient></defs>
+    <path d="M72 19h15q10 0 10 12v23q0 9-14 9" fill="none" stroke="#69777e" stroke-width="7"/>
+    <path d="M13 22h66L58 76H39Z" fill="url(#steel-batter)"/>
+    <path d="M39 76h19l-5 18H45Z" fill="url(#steel-batter)"/>
+    <ellipse cx="46" cy="22" rx="33" ry="9" fill="#d7e0e3"/>
+    <ellipse cx="46" cy="23" rx="28" ry="5" fill="#ffedbd" stroke="#aaa18a"/>
+    <path d="M49 4v17m-9-17h18" fill="none" stroke="#57666c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M49 94v13" stroke="#ffe9b1" stroke-width="5" stroke-linecap="round"/>
+    <path d="m28 36 13 31" stroke="#fff" opacity=".65"/>
+  </svg>`
+
+  const tongsArtwork = `<svg viewBox="0 0 110 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 10q18-4 11 13L47 70 36 62 80 16" fill="#d7e0e4" stroke="#6a7881" stroke-width="3"/>
+    <path d="m85 17-48 42m51-38L48 66" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="m36 57-13 8 5 12 17-7m-1-5-8 15 12 3 9-15" fill="#a2afb7" stroke="#64727b" stroke-width="2"/>
+    <g stroke="#c79770" stroke-width="1"><path d="m16 70 19-7 9 11-22 7Z" fill="#f5d7b1"/><path d="m31 76 20-7 6 12-17 6Z" fill="#e8bc96"/><path d="m19 81 20-5-4 13-17 2Z" fill="#ffe3c3"/><path d="m35 66 17-5-4 15-13 2Z" fill="#f7ddbd"/></g>
+  </svg>`
+
   const toolMotions = {
-    kettle: { frames: ['translate(-15%,-125%) rotate(0deg)', 'translate(-12%,-75%) rotate(-28deg)', 'translate(-15%,-125%) rotate(1deg)'], duration: 410 },
+    kettle: { frames: ['translate(-50%,-160%)', 'translate(-50%,-92%)', 'translate(-50%,-160%)'], duration: 410 },
     octopus: { frames: ['translate(-56%,-145%) scale(.86) rotate(-18deg)', 'translate(-54%,-86%) scale(.74) rotate(12deg)', 'translate(-50%,-50%) scale(.39) rotate(0deg)'], duration: 370 },
     pick: { frames: ['translate(-6%,-135%) rotate(-9deg)', 'translate(-15%,-78%) rotate(9deg)', 'translate(-29%,-125%) rotate(18deg)'], duration: 310 },
     brush: { frames: ['translate(-12%,-96%) rotate(0deg)', 'translate(-60%,-56%) rotate(7deg)', 'translate(-112%,-62%) rotate(-20deg)'], duration: 340 },
-    flakes: { frames: ['translate(-135%,-120%) rotate(-17deg)', 'translate(-45%,-116%) rotate(-28deg)', 'translate(65%,-113%) rotate(-12deg)'], duration: 660 },
+    flakes: { frames: ['translate(-80%,-140%) rotate(-12deg)', 'translate(-50%,-65%) rotate(8deg)', 'translate(-25%,-130%) rotate(-8deg)'], duration: 480 },
   }
 
   const board = document.querySelector('#board')
@@ -56,11 +74,11 @@
   const sprinkleArea = document.querySelector('#sprinkle-area')
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const menuPanel = document.querySelector('#menu')
+  const saucePanel = document.querySelector('#sauce-selection')
   const action = document.querySelector('#action')
   const title = document.querySelector('#step-title')
   const hint = document.querySelector('#step-hint')
   const count = document.querySelector('#meter')
-  const tool = document.querySelector('#tool')
   const notice = document.querySelector('#notice')
   const waitMeter = document.querySelector('#wait-meter')
   const receiptName = document.querySelector('#order-menu')
@@ -96,11 +114,27 @@
     return button
   })
 
+  const sauceButtons = menu.map(item => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'sauce-choice'
+    button.style.setProperty('--flavor', item.color)
+    button.setAttribute('aria-label', `${item.name} 양념통 선택`)
+    button.innerHTML = `<span class="sauce-bottle" aria-hidden="true"><i></i></span><span>${item.name}</span>`
+    saucePanel.append(button)
+    return button
+  })
+
   const template = document.querySelector('#piece-template')
   const pieceButtons = pieces.map((_, index) => {
     const button = template.content.firstElementChild.cloneNode(true)
     button.dataset.index = index
     button.querySelector('.filling').innerHTML = octopusArtwork
+    button.querySelector('.flakes').innerHTML = Array.from({ length: 22 }, (_, flake) => {
+      const x = 3 + (flake * 29) % 78
+      const y = 5 + (flake * 37) % 79
+      return `<i style="--x:${x}%;--y:${y}%;--angle:${(flake * 47) % 170 - 85}deg;--delay:${flake * -73}ms"></i>`
+    }).join('')
     board.append(button)
     return button
   })
@@ -113,6 +147,9 @@
 
   function toolGraphic(kind) {
     if (kind === 'octopus') return octopusArtwork
+    if (kind === 'kettle') return batterArtwork
+    if (kind === 'flakes') return tongsArtwork
+    if (kind === 'tray') return '<img src="./assets/boat.svg" alt="" draggable="false">'
     return kind ? `<img src="./assets/${kind}.webp" alt="" draggable="false">` : ''
   }
 
@@ -120,8 +157,9 @@
     if (reduceMotion.matches) return
     const area = gesture.getBoundingClientRect()
     const cell = target.getBoundingClientRect()
-    gesture.innerHTML = toolGraphic(kind)
-    const graphic = gesture.firstElementChild
+    gesture.querySelectorAll('svg, img').forEach(graphic => graphic.remove())
+    gesture.insertAdjacentHTML('beforeend', toolGraphic(kind))
+    const graphic = gesture.lastElementChild
     graphic.style.left = `${cell.left + cell.width / 2 - area.left}px`
     graphic.style.top = `${cell.top + cell.height / 2 - area.top}px`
     const { frames, duration } = toolMotions[kind]
@@ -179,9 +217,14 @@
 
   function updateMenu() {
     menuButtons.forEach((button, index) => {
-      button.disabled = stage !== 'choose-sauce'
+      button.disabled = true
       button.dataset.ordered = String(index === orderIndex)
       button.dataset.selected = String(index === selectedSauce)
+    })
+    saucePanel.hidden = stage !== 'choose-sauce'
+    sauceButtons.forEach((button, index) => {
+      button.disabled = stage !== 'choose-sauce'
+      button.setAttribute('aria-pressed', String(index === selectedSauce))
     })
   }
 
@@ -219,10 +262,6 @@
     if (stage === 'pay') action.innerHTML = `<span class="bill-icon" aria-hidden="true">¥</span><span>${actionName}</span>`
     else action.textContent = actionName || ''
 
-    tool.hidden = !step.tool
-    if (step.tool) {
-      tool.innerHTML = `${toolGraphic(step.tool)}<span>${step.toolName}</span>`
-    }
     const counterTool = stage === 'bonito' ? 'flakes' : step.tool
     restingTool.hidden = !toolMotions[counterTool]
     if (!restingTool.hidden) restingTool.innerHTML = toolGraphic(counterTool)
@@ -260,7 +299,7 @@
     if (pieces.every(state => state > step.piece)) enter(step.next)
     else updatePieces()
     if (keyboard) {
-      if (stage === 'choose-sauce') menuButtons[orderIndex].focus()
+      if (stage === 'choose-sauce') sauceButtons[orderIndex].focus()
       else if (stage === 'bonito') sprinkleArea.focus({ preventScroll: true })
       else if (!action.hidden) action.focus()
       else pieceButtons.find(piece => !piece.disabled)?.focus()
@@ -269,30 +308,35 @@
 
   function sprinkle() {
     if (stage !== 'bonito') return
-    pieces.fill(7)
     sound.play('paper')
     enter('seasoning')
     gesture.replaceChildren()
     if (!reduceMotion.matches) {
-      moveTool('flakes', board)
-      for (let index = 0; index < 15; index++) {
+      for (let index = 0; index < 72; index++) {
         const flake = document.createElement('i')
         flake.className = 'season-particle'
-        flake.style.left = `${8 + (index * 53) % 83}%`
-        flake.style.top = `${23 + (index * 19) % 47}%`
-        flake.style.animationDelay = `${(index % 5) * 22}ms`
+        const area = gesture.getBoundingClientRect()
+        const cell = pieceButtons[index % pieceCount].getBoundingClientRect()
+        flake.style.left = `${cell.left - area.left + cell.width * (.15 + ((index * 13) % 70) / 100)}px`
+        flake.style.top = `${cell.top - area.top + cell.height * (.15 + ((index * 17) % 60) / 100)}px`
+        flake.style.animationDelay = `${Math.floor(index / pieceCount) * 28 + (index % pieceCount) * 220}ms`
         gesture.append(flake)
       }
     }
+    pieceButtons.forEach((button, index) => window.setTimeout(() => {
+      if (!reduceMotion.matches) moveTool('flakes', button)
+      pieces[index] = 7
+      updatePieces()
+    }, reduceMotion.matches ? 0 : index * 220 + 160))
     window.setTimeout(() => {
       gesture.replaceChildren()
       enter('serve')
       action.focus({ preventScroll: true })
-    }, reduceMotion.matches ? 80 : 720)
+    }, reduceMotion.matches ? 80 : 1900)
   }
   sprinkleArea.addEventListener('click', sprinkle)
 
-  menuButtons.forEach((button, index) => button.addEventListener('click', () => {
+  sauceButtons.forEach((button, index) => button.addEventListener('click', () => {
     if (stage !== 'choose-sauce') return
     if (index !== orderIndex) {
       notice.textContent = `손님 주문은 ${menu[orderIndex].name}예요.`

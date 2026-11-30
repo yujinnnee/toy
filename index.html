@@ -21,19 +21,62 @@
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; }
+    body { margin: 0; overflow: hidden; }
 
     main {
+      display: flex;
+      flex-direction: column;
       width: min(100%, 600px);
+      height: 100vh;
+      height: 100dvh;
       margin-inline: auto;
       padding: clamp(34px, 10dvh, 88px) clamp(16px, 5vw, 32px);
     }
 
     h1 {
+      flex-shrink: 0;
       margin: 0 0 22px;
       font-size: clamp(32px, 7vw, 46px);
       font-weight: 400;
       line-height: 1.15;
+    }
+
+    .directory-search {
+      flex-shrink: 0;
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 13px 16px;
+      border: 1px solid #b9a8c7;
+      border-radius: 14px;
+      color: inherit;
+      background: #fffaff;
+      font: inherit;
+      font-size: 18px;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .directory-search::placeholder { color: #6c5a79; }
+    .directory-search:focus-visible { outline: 3px solid #8465ac; outline-offset: 2px; }
+
+    .directory-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-color: #b9a8c7 #f6f1fb;
+      scrollbar-width: thin;
+      scrollbar-gutter: stable;
+      padding: 5px;
+      margin: -5px;
+    }
+
+    .empty-message { margin: 24px 0; color: #6c5a79; text-align: center; font-size: 18px; }
+
+    @media (max-height: 500px) {
+      main { padding-block: 16px; }
+      h1 { margin-bottom: 12px; }
+      .directory-search { margin-bottom: 12px; }
     }
 
     ul {
@@ -111,8 +154,9 @@
 <body>
   <main>
     <h1 id="directory-heading">TOY STUDIO</h1>
-    <nav aria-labelledby="directory-heading">
-      <ul>
+    <input class="directory-search" id="directory-search" type="search" placeholder="이름으로 검색" aria-label="토이 이름 검색" aria-controls="toy-list" autocomplete="off">
+    <nav class="directory-list" aria-labelledby="directory-heading">
+      <ul id="toy-list">
         <li>
           <a class="page-link" href="./rainy-window/index.html">
             <span class="preview preview--outing preview--rainy" aria-hidden="true">
@@ -147,17 +191,6 @@
           </a>
         </li>
         <li>
-          <a class="page-link" href="./dont-fart/index.html">
-            <span class="preview preview--outing preview--fart" aria-hidden="true">
-              <img src="./dont-fart/assets/preview.webp" alt="" width="420" height="260">
-            </span>
-            <span>
-              <span class="page-title">방귀를 참아라!</span>
-              <span class="page-summary">지하철부터 도서관까지, 소음에 맞춰 몰래 압력을 빼요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
           <a class="page-link" href="./swiss-train/index.html">
             <span class="preview preview--outing preview--swiss" aria-hidden="true">
               <img src="./swiss-train/assets/preview.webp" alt="" width="420" height="260">
@@ -180,25 +213,24 @@
           </a>
         </li>
         <li>
-          <a class="page-link" href="./gacha-yokocho/index.html">
-            <span class="preview" aria-hidden="true">
-              <img src="./gacha-yokocho/assets/miniatures/food-3.webp" alt="" width="384" height="384">
-              <img src="./gacha-yokocho/assets/miniatures/cats-0.webp" alt="" width="384" height="384">
+          <a class="page-link" href="./shinchan-house/index.html">
+            <span class="preview preview--outing preview--house" aria-hidden="true">
+              <img src="./shinchan-house/assets/preview.webp" alt="">
             </span>
             <span>
-              <span class="page-title">토이 가챠</span>
-              <span class="page-summary">캡슐을 뽑고 36종의 미니어처를 모아요.</span>
+              <span class="page-title">짱구네 집 탐방</span>
+              <span class="page-summary">마당에서 흰둥이와 놀고, 짱구네 집에서 익숙한 물건을 찾아봐요.</span>
             </span>
           </a>
         </li>
         <li>
-          <a class="page-link" href="./takoyaki/index.html">
-            <span class="preview preview--takoyaki" aria-hidden="true">
-              <img src="./gacha-yokocho/assets/miniatures/food-0.webp" alt="" width="384" height="384">
+          <a class="page-link" href="./yoyo/index.html">
+            <span class="preview preview--outing preview--yoyo" aria-hidden="true">
+              <img src="./yoyo/assets/preview.webp" alt="">
             </span>
             <span>
-              <span class="page-title">토이 타코야끼</span>
-              <span class="page-summary">직접 굽고 소스를 발라 손님에게 팔아요.</span>
+              <span class="page-title">여름밤 요요 낚시</span>
+              <span class="page-summary">물 위를 떠다니는 요요의 고리를 건져 모아요.</span>
             </span>
           </a>
         </li>
@@ -247,51 +279,52 @@
           </a>
         </li>
         <li>
-          <a class="page-link" href="./yoyo/index.html">
-            <span class="preview preview--outing preview--yoyo" aria-hidden="true">
-              <img src="./yoyo/assets/preview.webp" alt="">
+          <a class="page-link" href="./takoyaki/index.html">
+            <span class="preview preview--takoyaki" aria-hidden="true">
+              <img src="./gacha-yokocho/assets/miniatures/food-0.webp" alt="" width="384" height="384">
             </span>
             <span>
-              <span class="page-title">여름밤 요요 낚시</span>
-              <span class="page-summary">물 위를 떠다니는 요요의 고리를 건져 모아요.</span>
+              <span class="page-title">토이 타코야끼</span>
+              <span class="page-summary">직접 굽고 소스를 발라 손님에게 팔아요.</span>
             </span>
           </a>
         </li>
         <li>
-          <a class="page-link" href="./post/index.html">
-            <span class="preview preview--outing preview--post" aria-hidden="true">
-              <img src="./post/assets/preview.webp" alt="">
+          <a class="page-link" href="./gacha-yokocho/index.html">
+            <span class="preview" aria-hidden="true">
+              <img src="./gacha-yokocho/assets/miniatures/food-3.webp" alt="" width="384" height="384">
+              <img src="./gacha-yokocho/assets/miniatures/cats-0.webp" alt="" width="384" height="384">
             </span>
             <span>
-              <span class="page-title">빗소리 우체국</span>
-              <span class="page-summary">우표를 붙이고 소인을 찍어 편지를 배달할 마을로 보내요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="page-link" href="./ice/index.html">
-            <span class="preview preview--outing preview--ice" aria-hidden="true">
-              <img src="./ice/assets/preview.webp" alt="">
-            </span>
-            <span>
-              <span class="page-title">바닷가 빙수 가게</span>
-              <span class="page-summary">손잡이를 돌려 얼음을 갈고 시럽과 토핑을 골라요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="page-link" href="./shinchan-house/index.html">
-            <span class="preview preview--outing preview--house" aria-hidden="true">
-              <img src="./shinchan-house/assets/preview.webp" alt="">
-            </span>
-            <span>
-              <span class="page-title">짱구네 집 탐방</span>
-              <span class="page-summary">마당에서 흰둥이와 놀고, 짱구네 집에서 익숙한 물건을 찾아봐요.</span>
+              <span class="page-title">토이 가챠</span>
+              <span class="page-summary">캡슐을 뽑고 36종의 미니어처를 모아요.</span>
             </span>
           </a>
         </li>
       </ul>
+      <p class="empty-message" id="empty-message" role="status" hidden>검색 결과가 없어요.</p>
     </nav>
   </main>
+  <script>
+    const search = document.getElementById('directory-search');
+    const list = document.getElementById('toy-list');
+    const emptyMessage = document.getElementById('empty-message');
+    const normalize = (text) => text.normalize('NFKC').toLocaleLowerCase('ko').replace(/\s+/g, '');
+    const items = Array.from(list.children, (element) => ({
+      element,
+      text: normalize(element.querySelector('.page-title').textContent),
+    }));
+
+    search.addEventListener('input', () => {
+      const query = normalize(search.value);
+      let matches = 0;
+      for (const item of items) {
+        item.element.hidden = !item.text.includes(query);
+        if (!item.element.hidden) matches++;
+      }
+      emptyMessage.hidden = matches > 0;
+      list.parentElement.scrollTop = 0;
+    });
+  </script>
 </body>
 </html>
