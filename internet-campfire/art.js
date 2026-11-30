@@ -343,16 +343,37 @@ function paintPit(ctx,camp,t,particles){
   paintFlame(ctx,t,heat,camp.boost*.32);
   if(frontLog)putLog(frontLog);
   particles?.paint(ctx,"spark",t);
-  if(camp.fanAge<.88){
+  if(camp.fanAge<1.2){
     ctx.save();
-    ctx.globalAlpha=(1-camp.fanAge/.88)*.34;
+    ctx.globalAlpha=Math.min(1,camp.fanAge/.07,(1.2-camp.fanAge)/.18)*.42;
     for(let i=0;i<6;i++){
-      const dx=-145+camp.fanAge*130+i*9, y=-15-i*6;
-      ink(ctx,`M${dx} ${y} q19 -5 33 -1`,null,"#cbdde0",1.05);
+      const travel=fraction(camp.fanAge*3+i*.17);
+      const dx=-88+travel*72, y=-32+i*6+travel*12;
+      ink(ctx,`M${dx} ${y} q12 1 23 5`,null,"#cbdde0",1.25);
     }
     ctx.restore();
   }
   stoneRing(ctx,heat,true);
+  if(camp.fanAge<1.2){
+    ctx.save();
+    ctx.globalAlpha=Math.min(1,camp.fanAge/.07,(1.2-camp.fanAge)/.18);
+    // Pivot at the handle; the fan head points inward toward the logs.
+    ctx.translate(-170,-38);
+    ctx.rotate(1.9+Math.sin(t*22)*.2);
+    ctx.translate(0,-43);
+    shadow(ctx,3,34,28,7,.4);
+    ink(ctx,"M-4 0 -4 43 Q0 49 4 43 V0Z",ramp(ctx,0,46,["#e6c48f","#b48b5e"]),"#735c48",1.5);
+    ink(ctx,"M0 17 Q-31 7-36-20 Q-40-44-15-49 Q0-57 15-49 Q40-44 36-20 Q31 7 0 17Z",
+      ramp(ctx,-52,17,["#c3d8b7","#92b4a2","#6e998b"]),"#496e69",2);
+    for(let rib=0;rib<7;rib++){
+      const angle=-Math.PI*.92+rib*Math.PI*.14;
+      const x=Math.cos(angle)*32,y=-18+Math.sin(angle)*30;
+      ink(ctx,`M0 15 Q${x*.4} -9 ${x} ${y}`,null,"#e6d5a0",1.1);
+    }
+    ink(ctx,"M-29 -29 Q-22-46-9-45 M-23 -16 Q-5-23 12-17 T29-19",null,"#e0e8c7",1.3);
+    oval(ctx,0,15,4,2.4,"#dfc28e","#887956",1);
+    ctx.restore();
+  }
   particles?.paint(ctx,"water",t);
 }
 
