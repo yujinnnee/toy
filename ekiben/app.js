@@ -11,7 +11,7 @@ let credit = 0;
 
 function pack(meal) {
   return `<span class="pack" data-pack="${meal.id}" style="--stamp:${meal.ink}" aria-hidden="true">
-    <img src="assets/${meal.id}.webp" alt="" draggable="false">
+    <img src="assets/${meal.packImage || meal.id + '.webp'}" alt="" draggable="false">
     <span class="wrapper-stamp" lang="ja">${meal.short}</span>
   </span>`;
 }
@@ -19,7 +19,7 @@ function pack(meal) {
 byId("display").innerHTML = meals.map(meal => `
   <button class="product" type="button" data-id="${meal.id}" aria-label="${meal.ko}, ${meal.price}엔" aria-pressed="false">
     <span class="shelf-item">${pack(meal)}</span>
-    <span class="tag"><span class="shelf-text"><b lang="ja">${meal.jp}</b><small>${yen(meal.price)}</small></span><span class="lamp"></span></span>
+    <span class="tag"><span class="shelf-text"><b lang="ja">${meal.jp}</b><span class="product-translation" lang="ko">${meal.ko}</span><small>${yen(meal.price)}</small></span><span class="lamp"></span></span>
   </button>`).join("");
 const products = [...document.querySelectorAll(".product")];
 const slots = [...document.querySelectorAll(".slot")];

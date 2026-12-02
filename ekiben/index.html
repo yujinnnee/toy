@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#a8d5bf">
+<meta name="theme-color" content="#e4eaea">
 <title>駅弁自販機 · 에키벤 자판기</title>
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../journey/touch.css">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="../journey/audio.js" defer></script>
 <script src="menu.js" defer></script>
+<script src="food-art.js" defer></script>
 <script src="plate.js" defer></script>
 <script src="app.js" defer></script>
 </head>
@@ -29,7 +30,7 @@
       <span class="conductor"><svg viewBox="0 0 76 68" aria-hidden="true"><path d="M17 30Q9 18 15 11q4-5 15 9m28 10Q68 17 60 11q-4-4-15 9" fill="#fff5d5" stroke="#775052" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 37q4-17 25-17t26 17q5 21-25 23Q8 59 13 37" fill="#fff7dd" stroke="#775052" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 30q5-16 25-16 19 0 25 16-21-4-50 0" fill="#6caaa1" stroke="#775052" stroke-width="2.4"/><path d="M14 30q22-6 48 0-13 10-27 6Z" fill="#ce797f" stroke="#775052" stroke-width="2.3"/><path d="M35 18h7v6h-7z" fill="#fbd69b"/><path d="M27 42h.1m22 0h.1" stroke="#775052" stroke-width="4.6" stroke-linecap="round"/><path d="m35 46 3 2 3-2m-3 2q0 4 5 4m-5-4q-1 4-5 4" fill="none" stroke="#986066" stroke-width="1.7" stroke-linecap="round"/><path d="M19 47h6m27 0h6" stroke="#ee9d9e" stroke-width="3" stroke-linecap="round"/></svg></span>
     </div>
     <div class="machine">
-      <div class="machine-sign" lang="ja"><span aria-hidden="true" class="sign-flower"></span><span>全国の味めぐり</span><span class="sign-flower" aria-hidden="true"></span></div>
+      <div class="machine-sign"><span lang="ja">全国の駅弁</span><small>EKIBEN SELECTION</small></div>
       <div class="cabinet"><div class="display" id="display" aria-label="도시락 6종"></div></div>
       <p id="selection" class="selected-slip"><small lang="ja">出 発 駅</small><span id="selected-region" lang="ja">駅弁をお選びください</span></p>
       <div class="hardware">
@@ -45,8 +46,8 @@
     <p id="status" class="station-status" role="status">도시락을 고르고 동전이나 지폐를 넣어 주세요.</p>
   </section>
   <section class="train" id="train" hidden aria-label="열차 좌석">
+    <div class="window" aria-hidden="true"><div class="scenery"></div></div>
     <div class="car-number" lang="ja">指定席　<span>12 A</span></div>
-    <div class="window" aria-label="열차 창밖으로 스쳐 지나가는 일본 풍경"><div class="scenery"></div><div class="window-glint"></div></div>
     <div class="table">
       <div class="table-setting">
         <div class="ticket"><span id="train-region" lang="ja"></span><b id="train-name"></b></div>

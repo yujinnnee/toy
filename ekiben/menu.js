@@ -1,6 +1,6 @@
 const meals = [
   {
-    id: "sendai", jp: "仙台牛たん弁当", ko: "센다이 규탄 도시락", region: "宮城・仙台", regionKo: "미야기 · 센다이",
+    id: "sendai", jp: "仙台牛たん弁当", ko: "센다이 소혀구이 도시락", region: "宮城・仙台", regionKo: "미야기 · 센다이",
     short: "牛たん", price: 1380, shape: "square", ink: "#a74f4d",
     source: ["고바야시 · 아미야키 규탄 도시락", "https://onlineshop.kobayashibento.jp/products/detail/10"],
     food: [
@@ -22,7 +22,7 @@ const meals = [
   {
     id: "unagi", jp: "浜松うなぎ飯", ko: "하마마쓰 장어 도시락", region: "静岡・浜松", regionKo: "시즈오카 · 하마마쓰",
     short: "うなぎ", price: 1580, shape: "lacquer", ink: "#675268",
-    source: ["지쇼테이 · 하마마쓰 장어 도시락", "https://jishowtay.co.jp/2024/03/17/%E8%87%AA%E7%AC%91%E4%BA%AD%E3%81%AE%E3%80%8C%E3%81%86%E3%81%AA%E3%81%8E%E5%BC%81%E5%BD%93%E3%80%8D/"],
+    source: ["지쇼테이 · 하마마쓰 장어밥", "https://jishowtay.co.jp/贅沢べんとう/"],
     food: [
       { label: "장어 양념밥과 가늘게 썬 지단", area: [10, 63, 63, 24], layers: [["soy-rice",7,11,84,76,0],["egg",11,50,63,35,-3],["egg",10,19,65,33,10]] },
       { label: "간장 소스를 바른 장어구이", area: [10, 12, 79, 52], layers: [["eel",12,15,76,49,-8],["eel",24,32,70,43,6]] },
@@ -50,7 +50,7 @@ const meals = [
     ]
   },
   {
-    id: "tako", jp: "大阪たこめし", ko: "오사카 타코메시 도시락", region: "大阪・なにわ", regionKo: "오사카 · 나니와",
+    id: "tako", packImage: "tako-wave.png", jp: "大阪たこめし", ko: "오사카 문어밥 도시락", region: "大阪・なにわ", regionKo: "오사카 · 나니와",
     short: "たこ飯", price: 1230, shape: "clay", ink: "#a05a48",
     source: ["아와지야 · 아카시 문어밥과 문어 항아리", "https://all.awajiya.co.jp/?pid=147329936"],
     food: [

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152b39">
+<meta name="description" content="작은 공원에서 지구 중심을 지나 반대편 바다까지. 스크롤로 떠나는 픽셀 지하 탐험.">
+<title>DIG THROUGH EARTH · 지구 반대편까지 파보기</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="world.js" defer></script>
+<script src="sound.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="expedition" class="expedition" data-stage="surface">
+  <div class="scroll-zone" id="scroll-zone" tabindex="0" aria-label="지하 탐험. 아래로 스크롤하면 땅을 파고, 위로 스크롤하면 돌아갑니다.">
+    <div id="scroll-spacer" class="scroll-spacer"><div class="world-viewport"><canvas id="world" aria-label="지구 단면을 따라 내려가는 작은 탐험가"></canvas><div id="discoveries" class="discoveries" aria-label="가까운 발견물"></div></div></div>
+  </div>
+  <header class="masthead"><a class="icon-button" href="../index.html" aria-label="토이 스튜디오로">⌂</a><div><p>DIG THROUGH EARTH</p><h1>지구 반대편까지</h1></div><button id="sound" class="icon-button" aria-label="탐험 소리 켜기" aria-pressed="false">♪</button></header>
+  <section class="telemetry" aria-label="현재 탐험 위치"><div class="depth"><small id="depth-label">현재 깊이</small><strong id="depth">0<span> m</span></strong><p id="stratum">작은 동네 공원</p><small id="center-distance">중심까지 6,371 km</small></div><div class="earth-inset"><canvas id="earth-map" width="80" height="80" aria-label="지구 단면의 현재 위치"></canvas><small id="direction-label">지표면</small></div></section>
+  <div class="start-note" id="start-note"><p>지구 반대편까지 파볼까요?</p><button id="route-open" class="route-button"><span id="origin-label">서울 · 대한민국</span><span aria-hidden="true">⌄</span></button><span class="swipe-hint">아래로 스크롤 · 위로 밀어 내려가기</span><i aria-hidden="true"></i></div>
+  <div id="arrival-note" class="arrival-note" hidden><p class="eyebrow">THE OTHER SIDE</p><h2 id="arrival-title">남대서양에 도착했어요</h2><p id="arrival-copy"></p><button id="results-open">우리의 여정 펼쳐보기</button></div>
+  <footer class="bottom-hud"><div class="bottom-row"><button id="catalog-open" class="catalog-open" aria-label="탐험 도감 열기"><span>▤ 도감</span><b id="found-count">0 / 61</b></button><span id="temperature">18°C</span><button id="journey-open" class="map-button" aria-label="전체 탐험 지도와 출발지 보기">◎ 여정</button></div><div class="progress-line" role="progressbar" aria-label="전체 탐험 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div><div class="progress-caption"><span id="stage-caption">01 / 08 · 발밑의 작은 세계</span><span id="progress-text">0%</span></div></footer>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <div id="core-flash" class="core-flash" aria-hidden="true"></div>
+  <dialog id="discovery-dialog" aria-labelledby="discovery-title"><button id="discovery-close" class="close-button" aria-label="발견물 닫기">×</button><p id="discovery-category" class="eyebrow"></p><canvas id="discovery-art" width="280" height="180" aria-hidden="true"></canvas><h2 id="discovery-title"></h2><p id="discovery-description"></p><p id="discovery-location" class="discovery-location"></p><p id="discovery-saved" class="saved-mark"></p></dialog>
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title"><header><div><p class="eyebrow">THINGS WE FOUND BELOW</p><h2 id="catalog-title">흙 묻은 탐험 노트</h2></div><button id="catalog-close" class="close-button" aria-label="도감 닫기">×</button></header><p id="catalog-summary"></p><div id="catalog-tabs" class="catalog-tabs" role="group" aria-label="발견물 종류"></div><div id="catalog-list" class="catalog-list"></div></dialog>
+  <dialog id="journey-dialog" aria-labelledby="journey-title"><header><div><p class="eyebrow">A VERY LONG SHORT TRIP</p><h2 id="journey-title">지구를 가로지른 길</h2></div><button id="journey-close" class="close-button" aria-label="여정 닫기">×</button></header><div id="journey-summary"></div><div id="journey-stages" class="journey-stages"></div><div id="badges" class="badges"></div><button id="change-route" class="secondary-button">다른 곳에서 출발하기</button><button id="restart" class="secondary-button">같은 코스 처음부터</button><p class="journey-note">실제 지층과 상상 속 공간이 만나는 압축된 여행입니다. 깊이와 온도는 탐험을 위한 대략적인 표현이에요.</p></dialog>
+  <dialog id="route-dialog" aria-labelledby="route-title"><header><div><p class="eyebrow">WHERE SHALL WE BEGIN?</p><h2 id="route-title">어디서 삽을 들까요?</h2></div><button id="route-close" class="close-button" aria-label="출발지 선택 닫기">×</button></header><div id="route-options"></div><p class="route-note">출발지를 고르면 새로운 여정이 시작돼요.<br>모아둔 도감과 배지는 그대로 간직합니다.</p><a id="geography-source" target="_blank" rel="noopener noreferrer">대척점 지리 자료 · Geodatos</a></dialog>
+</main>
+</body>
+</html>

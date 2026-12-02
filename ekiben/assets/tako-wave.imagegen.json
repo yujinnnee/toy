@@ -1,0 +1,7 @@
+{
+  "tool": "image_gen.imagegen (built-in)",
+  "source": "tako.webp",
+  "output": "tako-wave.png",
+  "prompt": "Precise packaging edit of the supplied transparent cutout clay-pot octopus rice ekiben. Remove ALL rising-sun imagery: remove the red sun disk, every radiating red/cream stripe, and the entire radial design from the upper part of the paper lid. Replace that area with plain warm cream textured paper and a few small understated horizontal muted indigo ocean-wave lines. Absolutely no sun disk, rays, radial stripes, starbursts, flags, or fan-shaped stripes anywhere. Preserve the large red octopus illustration as the focal point, the small castle silhouette, the round paper lid, the clay pot, cord bow, object shape and camera angle, realistic paper texture and lighting. Keep full pot visible with transparent background, same portrait cutout composition. Do not add text or any other objects. Clean tasteful octopus-and-wave packaging.",
+  "transparent_background": true
+}

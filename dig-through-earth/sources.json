@@ -1,0 +1,12 @@
+{
+  "geography": [
+    {"route":"서울 → 남대서양","origin":[37.566,126.978],"antipode":[-37.566,-53.022],"url":"https://www.geodatos.net/en/antipodes/south-korea/seoul"},
+    {"route":"오클랜드 → 스페인 안달루시아","origin":[-36.849,174.763],"antipode":[36.849,-5.237],"url":"https://www.geodatos.net/en/antipodes/new-zealand/auckland"},
+    {"route":"마드리드 → 뉴질랜드 북섬","origin":[40.417,-3.703],"antipode":[-40.417,176.297],"url":"https://www.geodatos.net/en/antipodes/spain/madrid"}
+  ],
+  "earth": [
+    {"claim":"Mean Earth radius approximately 6371 km","url":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},
+    {"claim":"Liquid iron-nickel outer core and solid inner core","url":"https://pubs.usgs.gov/gip/dynamic/inside.html"}
+  ],
+  "design":"The course compresses distances and mixes geological layers with explicitly imaginary rooms; temperature, terrain proportions, encounter depths and rendered arrival landscapes are illustrative. All pixel artwork is original Canvas code."
+}

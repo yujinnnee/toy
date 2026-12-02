@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101e32">
+<meta name="description" content="눈 덮인 핀란드 숲속, 따뜻한 이불 아래에서 오로라를 바라보는 하룻밤.">
+<title>A NIGHT IN FINLAND · 핀란드에서의 하룻밤</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="aurora.js" defer></script>
+<script src="sound.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="igloo" class="igloo" data-weather="aurora">
+  <div id="landscape" class="landscape" aria-hidden="true"></div>
+  <div class="tree-sway" aria-hidden="true"></div>
+  <canvas id="aurora" class="aurora" aria-hidden="true"></canvas>
+  <div class="daylight" aria-hidden="true"></div>
+  <canvas id="outside" class="outside" aria-hidden="true"></canvas>
+  <div class="curtain left" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div>
+  <img id="interior" class="interior" src="assets/interior.webp" alt="" draggable="false">
+  <div id="glass" class="glass" role="button" tabindex="0" aria-label="유리 천장: 눌러 하늘 확대, 손가락으로 문질러 습기 닦기"><canvas id="condensation" aria-hidden="true"></canvas></div>
+  <div class="warm-reflection" aria-hidden="true"></div>
+  <canvas id="room-effects" class="room-effects" aria-hidden="true"></canvas>
+  <img id="duvet" class="duvet" src="assets/duvet-v2.png" alt="폭신한 아이보리 이불" draggable="false">
+  <button id="lamp" class="object lamp" aria-label="협탁 조명 끄기" aria-pressed="true"></button>
+  <button id="cocoa" class="object cocoa" aria-label="따뜻한 코코아 한 모금 마시기"></button>
+  <button id="book" class="object book" aria-label="침대 옆 책 펼치기"></button>
+  <button id="fireplace" class="object fireplace" aria-label="벽난로 끄기" aria-pressed="true"></button>
+  <header class="topbar">
+    <a class="icon-button" href="../index.html" aria-label="토이 스튜디오로"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+    <div class="title"><h1>A NIGHT IN FINLAND</h1><p>핀란드에서의 하룻밤</p></div>
+    <button id="mute" class="icon-button" aria-label="소리 켜기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="sound-mark" d="m16 9 5 6m0-6-5 6"/></svg></button>
+  </header>
+  <div class="bottom-controls">
+    <button id="curtains" class="icon-button" aria-label="커튼 닫기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4h18M5 4v16h6l-2-7 2-9m8 0v16h-6l2-7-2-9"/></svg></button>
+    <button id="settings-open" class="weather-readout" aria-label="날씨, 시간과 소리 설정"><span id="scene-label">오로라가 머무는 밤</span><small id="scene-clock">23:40 · LAPLAND</small></button>
+    <button id="camera" class="icon-button" aria-label="현재 오로라 풍경을 이미지로 저장"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  </div>
+  <button id="sky-exit" class="sky-exit" hidden>침대로 돌아가기</button>
+  <p id="toast" class="toast" role="status" hidden></p>
+  <p id="intro-hint" class="intro-hint">하늘을 가볍게 눌러보세요.</p>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <header><div><p class="eyebrow">MAKE YOURSELF AT HOME</p><h2 id="settings-title">오늘 밤의 취향</h2></div><button id="settings-close" class="icon-button" aria-label="설정 닫기">×</button></header>
+    <fieldset><legend>창밖의 시간</legend><div id="weather-options" class="weather-options"></div><label class="auto-option"><input type="checkbox" id="auto-weather"><span>시간과 날씨가 천천히 흐르도록<small>약 90초마다 다음 풍경으로 이어져요</small></span></label></fieldset>
+    <fieldset class="sound-settings"><legend>작은 소리들</legend><button id="panel-mute" class="text-button">소리 켜기</button><label>눈과 바람<input type="range" min="0" max="100" value="32" data-volume="wind"></label><label>장작 타는 소리<input type="range" min="0" max="100" value="38" data-volume="fire"></label><label>커튼 바스락<input type="range" min="0" max="100" value="45" data-volume="cloth"></label><label>코코아 한 모금<input type="range" min="0" max="100" value="40" data-volume="drink"></label><label>고요한 실내<input type="range" min="0" max="100" value="22" data-volume="room"></label></fieldset>
+    <p class="settings-note">불을 낮추고, 조금 더 오래 바라보세요.</p>
+  </dialog>
+  <dialog id="book-dialog" class="book-dialog" aria-labelledby="book-title"><button id="book-close" class="icon-button" aria-label="책 덮기">×</button><p class="eyebrow">FIELD NOTES · 67° N</p><h2 id="book-title">오늘은, 서두르지 않기</h2><p>여기서는 하늘이 천천히 움직이고,<br>나무는 눈을 조금 더 오래 붙잡는다.</p><p>해야 할 일은 잠시 접어두고<br>따뜻한 컵을 두 손으로 감싼다.</p><p>어쩌면 여행은 새로운 곳에 가는 일보다,<br>지금 여기에 머무는 연습일지도.</p><span>핀란드에서의 하룻밤</span></dialog>
+</main>
+</body>
+</html>

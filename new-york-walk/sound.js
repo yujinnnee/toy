@@ -1,0 +1,11 @@
+'use strict';
+class CitySound{
+ constructor(){this.muted=true;this.volume=.4;this.ctx=null;this.ride=false;this.weather='clear';this.gain=null;this.timer=null;}
+ async start(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;this.ctx=new A();const a=this.ctx,buffer=a.createBuffer(1,a.sampleRate*4,a.sampleRate),data=buffer.getChannelData(0);let b=0;for(let i=0;i<data.length;i++){b=(b+.035*(Math.random()*2-1))/1.035;data[i]=b*6;}const source=a.createBufferSource();source.buffer=buffer;source.loop=true;this.filter=a.createBiquadFilter();this.filter.type='lowpass';this.filter.frequency.value=650;this.gain=a.createGain();this.gain.gain.value=0;source.connect(this.filter);this.filter.connect(this.gain);this.gain.connect(a.destination);source.start();this.timer=setInterval(()=>{if(!this.muted&&!document.hidden){if(Math.random()<.3)this.horn();else this.tone([196,220,261.63,329.63][Math.floor(Math.random()*4)],.35,.012,'sine');}},4800);}if(this.ctx.state==='suspended')await this.ctx.resume();this.apply();}
+ apply(){if(this.ctx){this.gain.gain.setTargetAtTime(this.muted?0:this.volume*(this.ride?.11:this.weather==='rain'?.085:.06),this.ctx.currentTime,.6);this.filter.frequency.setTargetAtTime(this.weather==='rain'?1600:this.ride?320:650,this.ctx.currentTime,.8);}}
+ async toggle(){this.muted=!this.muted;if(!this.muted)await this.start();this.apply();}
+ tone(freq,duration=.15,volume=.07,type='sine'){if(this.muted||!this.ctx)return;const a=this.ctx,now=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0001,this.volume*volume),now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(a.destination);o.start();o.stop(now+duration+.02);}
+ horn(){this.tone(349,.25,.055,'triangle');this.tone(440,.24,.04,'triangle');}
+ tap(type){if(type==='eat'){this.tone(145,.09,.025,'triangle');setTimeout(()=>this.tone(210,.06,.012,'triangle'),75);}else if(type==='ticket'){this.tone(660,.16,.06);setTimeout(()=>this.tone(880,.22,.05),140);}else if(type==='photo'){this.tone(1900,.045,.06,'triangle');setTimeout(()=>this.tone(550,.07,.03),60);}else this.tone(560,.07,.025);}
+ performance(){for(let i=0;i<6;i++)setTimeout(()=>this.tone([261,329,392,440,392,329][i],.35,.065),i*250);}
+}

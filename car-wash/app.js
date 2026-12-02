@@ -21,7 +21,6 @@ const phases=[
 const sound=washAudio($("sound"));
 const icons=new Map();
 const toolButtons=new Map();
-const segments=[...$("segments").children];
 let model=0,color=0,pendingModel=0,pendingColor=0;
 let wash,selected="pressure",percent=-1,phaseIndex=-1;
 let comparison=false,finished=false,cursor=null,stroke=null,keyboard=false;
@@ -94,13 +93,6 @@ function syncProgress(){
     $("progress").value=value;
     $("percent").value=`${value}%`;
   }
-  scores.forEach((score,index)=>{
-    const fill=index<=phase?Math.round(score*100):0;
-    const segment=segments[index];
-    if(segment.dataset.fill===String(fill))return;
-    segment.dataset.fill=fill;
-    segment.style.setProperty("--filled",`${fill}%`);
-  });
   if(phaseIndex!==phase){
     phaseIndex=phase;
     $("announcement").textContent=title;
