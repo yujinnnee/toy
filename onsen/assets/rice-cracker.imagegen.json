@@ -1,0 +1,11 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    "room-empty-plate.webp",
+    "rice-cracker.webp"
+  ],
+  "prompts": {
+    "emptyRoom": "Edit target: supplied Japanese ryokan tatami room illustration. Make ONLY ONE tiny localized change: remove all the golden rice crackers from the small ceramic plate on the table at x=58..69%, y=63..67%. Leave that same ceramic plate entirely EMPTY, preserving its rim, bowl shape, shadow and tabletop. Keep EVERYTHING ELSE exactly unchanged: exact 1024x1536 portrait dimensions, camera, architecture, tatami, table, milk bottle, garden, lamps, yukata, folded futon, lighting, colors and texture. No crumbs or food left on the plate. No new objects or text. Only remove the crackers.",
+    "cracker": "Generate a single isolated Japanese senbei rice cracker as a transparent foreground game sprite. Use the supplied room image ONLY as a style and material reference, do NOT include the room. One small delicious round golden soy-glazed rice cracker with a slightly irregular rounded edge, airy rice bubbles, delicate brown toasted specks and a few tiny dark sesame flecks. Sophisticated refined realistic 2D illustration matching the warm amber room, fine natural crispy texture, not a cartoon or flat icon. Seen from a slightly elevated oblique view at 50 degrees, subtly oval in perspective, thin visible darker front edge. Entire cracker tightly centered with only a small transparent margin, no plate, no table, no room, no other crackers, no packaging, no drop shadow outside the cracker, no words or watermark. True transparent background."
+  }
+}

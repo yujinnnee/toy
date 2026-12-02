@@ -1,0 +1,11 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    "tray-empty.webp",
+    "manju.webp"
+  ],
+  "prompts": {
+    "emptyTray": "Edit target: supplied portrait onsen illustration. Make ONLY two tiny localized changes on the wooden tray in the lower left. 1) The ceramic tea cup at x=7..15%, y=60..66% must be completely EMPTY: remove all green/brown tea, show the natural warm ivory ceramic inner bowl and its shaded interior, preserving the cup rim, exact cup shape, outer leaf decoration, scale and position. 2) Remove the single brown manju from its white saucer at x=16..25%, y=62..66%, leaving that exact same saucer EMPTY. Preserve the towel and wooden tray. Keep absolutely EVERYTHING ELSE exactly unchanged: original 1024x1536 portrait dimensions, all architecture, stones, pool, Mount Fuji, garden, lanterns, bamboo spout, material textures and warm light. No added food, no changes to colors or composition, no text. Only empty the tea cup and manju plate.",
+    "manju": "Generate one single isolated Japanese onsen manju as a transparent game sprite, using the supplied onsen illustration ONLY as the reference for food color, finish, perspective and warm amber lighting. A small round domed chestnut-brown steamed manju bun, beautiful refined realistic 2D illustration with a natural smooth satin baked surface, a very small subtle decorative mark at the top center, rounded darker lower edge, soft cream dough and red-bean filling hidden inside (not cut yet). View slightly from above at about 45 degrees matching the bun on the supplied tray. Tightly centered with only a small true transparent margin. No plate, no tray, no room, no towel, no other bun, no floor, no ground shadow, no text or packaging. Entire bun visible. Match the original small onsen manju, not a western hamburger bun or croissant."
+  }
+}

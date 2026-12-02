@@ -1,0 +1,5 @@
+{
+  "tool": "built-in image_gen",
+  "asset": "room-empty-bottle.webp",
+  "prompt": "Edit target: supplied portrait Japanese ryokan tatami room illustration. Make ONLY ONE tiny localized change: the milk bottle on the wooden low table at x=47..53%, y=58..67% must be an entirely EMPTY clear glass bottle, with NO white milk inside. Preserve its exact bottle shape, glass rim, mouth, scale, location, glass highlights and contact shadow; the warm wooden tabletop and room behind it should show naturally through the transparent empty bottle. Keep the nearby ceramic snack plate EMPTY as it is now. Preserve EVERYTHING ELSE exactly: 1024x1536 canvas, viewpoint, architecture, lamp, table, garden, tatami, yukata, folded futon, warm lighting and illustration texture. Do not move or remove the bottle, no opaque white label, no new objects, no text. Only remove the milk while keeping a believable clear glass bottle."
+}
